@@ -161,6 +161,63 @@ ul,ol{margin:0;padding:0;list-style:none}
 .topo .cta{margin-left:var(--s1)}
 @media(max-width:860px){.topo .oculta-mob{display:none}}
 
+/* ---------- menu movel: hamburguer ---------- */
+.burger{display:none}
+@media(max-width:860px){
+  .topo nav{gap:0}
+  .burger{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;margin:-8px calc(var(--s1) * -1) -8px var(--s1);
+    background:none;border:0;cursor:pointer;color:inherit;
+  }
+}
+.burger-ico{position:relative;width:21px;height:15px}
+.burger-ico::before,.burger-ico::after,.burger-ico span{
+  content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;
+  transition:transform .4s var(--facil),top .4s var(--facil),opacity .3s var(--facil);
+}
+.burger-ico::before{top:0}
+.burger-ico span{top:6.5px;display:block}
+.burger-ico::after{top:13px}
+.burger[aria-expanded="true"] .burger-ico::before{top:6.5px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] .burger-ico::after{top:6.5px;transform:rotate(-45deg)}
+.burger[aria-expanded="true"] .burger-ico span{opacity:0}
+
+/* o painel reaproveita as cores de .escuro — mesma linguagem do fechamento, so troca o layout */
+.menu-movel{
+  position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;gap:var(--s5);
+  padding:var(--s6) var(--borda) var(--s5);padding-top:max(var(--s6),calc(96px + env(safe-area-inset-top)));
+  padding-bottom:max(var(--s5),calc(var(--s4) + env(safe-area-inset-bottom)));
+  opacity:0;visibility:hidden;transform:translateY(-14px);
+  transition:opacity .45s var(--facil),transform .45s var(--facil),visibility 0s linear .45s;
+}
+.menu-movel[data-aberto]{
+  opacity:1;visibility:visible;transform:translateY(0);
+  transition:opacity .45s var(--facil),transform .45s var(--facil),visibility 0s linear 0s;
+}
+.menu-movel nav{display:flex;flex-direction:column;margin-top:auto}
+.menu-movel nav a{
+  display:flex;align-items:baseline;gap:var(--s3);min-height:60px;
+  font-family:var(--display);font-size:var(--t-d2);line-height:1.15;color:var(--marfim);
+  text-decoration:none;padding:var(--s2) 0;border-top:1px solid var(--marfim-16);
+}
+.menu-movel nav a:last-child{border-bottom:1px solid var(--marfim-16)}
+.menu-movel nav a .num{color:var(--laranja);font-size:.5em;font-variant-numeric:tabular-nums;min-width:1.3em}
+.menu-movel .rodape-menu{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
+.menu-movel .credito-menu{
+  margin-top:auto;display:flex;flex-direction:column;gap:var(--s1);
+  border-top:1px solid var(--marfim-16);padding-top:var(--s3);
+}
+.menu-movel .credito-menu a{
+  font-family:var(--display);font-size:var(--t-d3);color:var(--marfim);text-decoration:none;
+  min-height:44px;display:inline-flex;align-items:center;align-self:flex-start;
+}
+.menu-movel .credito-menu span{
+  font-size:var(--t-rotulo);letter-spacing:.14em;text-transform:uppercase;color:var(--marfim-46);
+}
+@media(max-width:380px){.menu-movel nav a{font-size:var(--t-d3)}}
+body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
+
 /* ---------- hero ---------- */
 .hero{
   min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);
@@ -373,9 +430,27 @@ ul,ol{margin:0;padding:0;list-style:none}
     <a class="oculta-mob" href="#entrada">A entrada</a>
     <a class="oculta-mob" href="#formacao">A formação</a>
     <a class="oculta-mob" href="#duvidas">Dúvidas</a>
-    <a class="cta" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#">Orçamento <span class="seta">&rarr;</span></a>
+    <a class="cta oculta-mob" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#">Orçamento <span class="seta">&rarr;</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
+      <span class="burger-ico"><span></span></span>
+    </button>
   </nav>
 </header>
+
+<div class="menu-movel escuro" id="menu-movel" inert>
+  <nav aria-label="Menu principal">
+    <a href="#entrada"><span class="num">01</span>A entrada</a>
+    <a href="#formacao"><span class="num">02</span>A formação</a>
+    <a href="#duvidas"><span class="num">03</span>Dúvidas</a>
+  </nav>
+  <div class="rodape-menu">
+    <a class="cta-solido" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#"><span>Falar no WhatsApp</span></a>
+  </div>
+  <div class="credito-menu">
+    <a href="https://www.instagram.com/4.4group" target="_blank" rel="noopener">@4.4group</a>
+    <span>4°4 Group &middot; Música &middot; Eventos &middot; Experiências</span>
+  </div>
+</div>
 
 <main id="topo">
 
@@ -604,6 +679,82 @@ ul,ol{margin:0;padding:0;list-style:none}
   window.addEventListener('scroll', pedirTopo, {passive:true});
   window.addEventListener('resize', pedirTopo);
   pedirTopo();
+
+  /* ---- menu movel: hamburguer ----
+     roda tambem com prefers-reduced-motion: abrir/fechar e estado, a transicao
+     de opacidade e que vira instantanea (ja coberta pela regra global do CSS) ---- */
+  var burger = document.getElementById('burger');
+  var menu   = document.getElementById('menu-movel');
+  var scrollTravado = 0;
+
+  function travarScroll(){
+    scrollTravado = window.pageYOffset;
+    document.body.style.position = 'fixed';
+    document.body.style.top = (-scrollTravado) + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+  }
+  function destravarScroll(semRolar){
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    if(!semRolar) window.scrollTo(0, scrollTravado);
+  }
+
+  function abrirMenu(){
+    travarScroll();
+    document.body.setAttribute('data-menu-aberto','');
+    menu.setAttribute('data-aberto','');
+    menu.removeAttribute('inert');
+    burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Fechar menu');
+    /* enquanto aberto, a barra fica sempre no estilo escuro do proprio painel */
+    topo.setAttribute('data-escuro','');
+    topo.setAttribute('data-fundo','');
+    var primeiro = menu.querySelector('a');
+    if(primeiro) primeiro.focus();
+  }
+  function fecharMenu(semRolar){
+    document.body.removeAttribute('data-menu-aberto');
+    menu.removeAttribute('data-aberto');
+    menu.setAttribute('inert','');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Abrir menu');
+    destravarScroll(semRolar);
+    pedirTopo();           /* recalcula o estado real da barra (clara/escura) */
+    burger.focus();
+  }
+
+  if(burger && menu){
+    burger.addEventListener('click', function(){
+      if(burger.getAttribute('aria-expanded') === 'true') fecharMenu(false);
+      else abrirMenu();
+    });
+    Array.prototype.forEach.call(menu.querySelectorAll('nav a'), function(a){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        document.body.removeAttribute('data-menu-aberto');
+        menu.removeAttribute('data-aberto');
+        menu.setAttribute('inert','');
+        burger.setAttribute('aria-expanded','false');
+        burger.setAttribute('aria-label','Abrir menu');
+        destravarScroll(true);     /* sem restaurar posicao: vamos rolar pro alvo */
+        pedirTopo();
+        var alvo = document.querySelector(a.getAttribute('href'));
+        if(alvo) alvo.scrollIntoView({behavior: reduzido ? 'auto' : 'smooth'});
+      });
+    });
+    Array.prototype.forEach.call(menu.querySelectorAll('[data-zap]'), function(a){
+      a.addEventListener('click', function(){ fecharMenu(false); });
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') fecharMenu(false);
+    });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 860 && burger.getAttribute('aria-expanded') === 'true') fecharMenu(true);
+    });
+  }
 
   if(reduzido) return;
 
