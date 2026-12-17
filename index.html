@@ -70,7 +70,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- utilitarios ---------- */
 .secao{padding:var(--s7) var(--borda);position:relative}
-[id]{scroll-margin-top:clamp(82px,10vh,116px)}
+main[id],section[id]{scroll-margin-top:clamp(82px,10vh,116px)}
 .escuro{background:var(--tinta);color:var(--marfim)}
 .escuro ::selection{background:var(--laranja);color:var(--tinta)}
 
@@ -124,20 +124,31 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- cabecalho ---------- */
 .topo{
-  position:sticky;top:0;z-index:45;
+  position:sticky;top:0;z-index:45;isolation:isolate;
   display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
   padding:var(--s3) var(--borda);
   padding-top:max(var(--s3),env(safe-area-inset-top));
-  background:transparent;box-shadow:inset 0 -1px 0 transparent;
+  background:transparent;
+  transition:color .4s var(--facil);
+}
+/* O vidro mora num pseudo-elemento SEM conteudo, e nao no proprio .topo.
+   No Safari do iOS, backdrop-filter aplicado no cabecalho borra os filhos dele
+   junto com o fundo: o logo e o icone viravam um borrao e a barra parecia vazia.
+   Aqui o filtro so existe depois que rola (data-fundo), entao no topo da pagina
+   nao ha filtro nenhum ativo. */
+.topo::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(242,232,220,0);box-shadow:inset 0 -1px 0 transparent;
   -webkit-backdrop-filter:saturate(1.5) blur(14px);
   backdrop-filter:saturate(1.5) blur(14px);
-  transition:background-color .45s var(--facil),box-shadow .45s var(--facil),color .4s var(--facil);
+  opacity:0;
+  transition:opacity .45s var(--facil),background-color .45s var(--facil),box-shadow .45s var(--facil);
 }
-.topo[data-fundo]{background:rgba(242,232,220,.76);box-shadow:inset 0 -1px 0 var(--tinta-14)}
+.topo[data-fundo]::before{opacity:1;background:rgba(242,232,220,.76);box-shadow:inset 0 -1px 0 var(--tinta-14)}
 /* sem backdrop-filter (Android antigo, Firefox): o vidro vira so o veu opaco */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .topo[data-fundo]{background:rgba(242,232,220,.95)}
-  .topo[data-escuro][data-fundo]{background:rgba(13,13,13,.93)}
+  .topo[data-fundo]::before{background:rgba(242,232,220,.95)}
+  .topo[data-escuro][data-fundo]::before{background:rgba(13,13,13,.93)}
 }
 .topo .marca-topo{min-height:44px;display:inline-flex;align-items:center;position:relative}
 .topo img{height:clamp(34px,3.2vw,44px);width:auto;transition:opacity .4s var(--facil)}
@@ -145,7 +156,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* sobre as secoes escuras o cabecalho inverte, senao o logo some */
 .topo[data-escuro]{color:var(--marfim)}
-.topo[data-escuro][data-fundo]{background:rgba(13,13,13,.62);box-shadow:inset 0 -1px 0 var(--marfim-16)}
+.topo[data-escuro][data-fundo]::before{background:rgba(13,13,13,.62);box-shadow:inset 0 -1px 0 var(--marfim-16)}
 .topo[data-escuro] .marca-escura{opacity:0}
 .topo[data-escuro] .marca-clara{opacity:1}
 .topo[data-escuro] nav a{color:var(--marfim-46)}
@@ -657,7 +668,11 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   /* ---- cabecalho fixo: vidro ao rolar, inverte sobre secao escura ----
      roda tambem com prefers-reduced-motion: e mudanca de estado, nao animacao ---- */
   var topo = document.querySelector('.topo');
-  var escuras = Array.prototype.slice.call(document.querySelectorAll('.escuro'));
+  /* so SECOES escuras entram na conta. O painel do menu tambem usa .escuro para
+     herdar a paleta, mas e position:fixed inset:0 — cruzaria a linha de leitura
+     sempre, deixando a barra em modo escuro na pagina inteira (logo creme sobre
+     fundo creme = cabecalho invisivel). */
+  var escuras = Array.prototype.slice.call(document.querySelectorAll('.secao.escuro'));
   var topoAgendado = false;
 
   function pedirTopo(){ if(!topoAgendado){ topoAgendado = true; requestAnimationFrame(quadroTopo); } }
@@ -665,6 +680,14 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   function quadroTopo(){
     topoAgendado = false;
     if(!topo) return;
+    /* com o menu aberto a barra pertence ao painel escuro, nao a secao atras dela.
+       Sem isto, travar a rolagem joga a pagina para o topo, o recalculo le a secao
+       clara do hero e devolve a barra ao modo claro — logo e X escuros sobre o painel escuro. */
+    if(document.body.hasAttribute('data-menu-aberto')){
+      topo.setAttribute('data-fundo','');
+      topo.setAttribute('data-escuro','');
+      return;
+    }
     if(window.pageYOffset > 6) topo.setAttribute('data-fundo',''); else topo.removeAttribute('data-fundo');
 
     var linha = topo.getBoundingClientRect().bottom - 12;   /* le a cor logo acima da borda da barra */
@@ -699,7 +722,17 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     document.body.style.top = '';
     document.body.style.left = '';
     document.body.style.right = '';
-    if(!semRolar) window.scrollTo(0, scrollTravado);
+    /* com o body fixo a pagina perde altura; sem forcar o recalculo aqui,
+       o scrollTo abaixo e limitado ao fim da pagina encolhida e nao volta direito */
+    void document.body.offsetHeight;
+    if(semRolar) return;
+    /* o html tem scroll-behavior:smooth; sem desligar, a volta vira uma
+       animacao do topo ate a posicao antiga em vez de um retorno imediato */
+    var raiz = document.documentElement;
+    var suaveAntes = raiz.style.scrollBehavior;
+    raiz.style.scrollBehavior = 'auto';
+    window.scrollTo(0, scrollTravado);
+    raiz.style.scrollBehavior = suaveAntes;
   }
 
   function abrirMenu(){
@@ -713,7 +746,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     topo.setAttribute('data-escuro','');
     topo.setAttribute('data-fundo','');
     var primeiro = menu.querySelector('a');
-    if(primeiro) primeiro.focus();
+    if(primeiro) primeiro.focus({preventScroll:true});
   }
   function fecharMenu(semRolar){
     document.body.removeAttribute('data-menu-aberto');
@@ -723,7 +756,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     burger.setAttribute('aria-label','Abrir menu');
     destravarScroll(semRolar);
     pedirTopo();           /* recalcula o estado real da barra (clara/escura) */
-    burger.focus();
+    burger.focus({preventScroll:true});
   }
 
   if(burger && menu){
