@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F5EFE4">
 <meta property="og:title" content="4°4 Group — Música para casamentos e eventos">
 <meta property="og:description" content="Há mais de 10 anos traduzindo o amor em música.">
-<meta property="og:image" content="assets/arte-violino.jpg">
+<meta property="og:image" content="https://abyner9raysson.github.io/4.4group/assets/arte-violino.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -275,8 +275,15 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 .hero .verticais li{display:flex;align-items:center;gap:.9em}
 .hero .verticais li::after{content:"";width:4px;height:4px;background:var(--laranja);border-radius:50%}
 .hero-citacao{grid-area:cit;align-self:end;font-family:var(--display);font-style:italic;
-  font-size:var(--t-d3);line-height:1.25;color:var(--laranja);max-width:18ch;position:relative;z-index:3}
-.hero-painel .cta-solido{grid-area:cta;justify-self:end;align-self:end;position:relative;z-index:3}
+  font-size:var(--t-d3);line-height:1.25;color:var(--laranja);max-width:13ch;position:relative;z-index:3}
+/* 13ch: a citacao termina antes da ponta esquerda do piano (em 18ch ela passava por cima dele).
+   Cada frase vira um bloco equilibrado, para a quebra nao cortar a frase no meio */
+.hero-citacao span{display:block;text-wrap:balance}
+/* CTA + linha de apoio: o contêiner ocupa a area do CTA; a linha diz o que mandar */
+.hero-acao{grid-area:cta;justify-self:end;align-self:end;position:relative;z-index:3;
+  display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)}
+.hero-nota{font-size:.88em;line-height:1.45;color:var(--areia);text-align:right;max-width:30ch;
+  text-shadow:0 1px 14px rgba(31,31,31,.6)}
 /* o piano: o wrapper ocupa o painel e recebe a entrada. As pernas passam da borda de baixo
    e o piano fica de pe no creme, como se tivesse saido do quadro; o ::after e a sombra de
    contato no "chao". Sem drop-shadow: no creme ela virava uma nevoa cinza em volta das pernas */
@@ -300,8 +307,10 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   /* ordem no celular: titulo, citacao e CTA na primeira tela; o piano por ultimo,
      rompendo o painel por baixo (o painel perde o padding de baixo para isso) */
   .hero-painel{padding-bottom:0}
-  .hero-citacao{order:1;align-self:flex-start}
-  .hero-painel .cta-solido{order:1;align-self:stretch;justify-content:center;text-align:center}
+  .hero-citacao{order:1;align-self:flex-start;max-width:none}
+  .hero-acao{order:1;align-self:stretch;align-items:stretch}
+  .hero-acao .cta-solido{justify-content:center;text-align:center}
+  .hero-nota{text-align:center;max-width:none;text-wrap:balance}
   .hero-piano{order:2;position:relative;inset:auto;align-self:center;width:min(112%,560px);
     margin:var(--s2) 0 calc(var(--s5) * -1)}
   .hero-piano img{position:static;display:block;width:100%;transform:none}
@@ -354,6 +363,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 .faixa[aria-pressed="true"]{color:var(--offwhite)}
 .faixa[aria-pressed="true"] .num{color:var(--laranja)}
 .faixa[aria-pressed="true"]::after{transform:scaleX(1)}
+/* "Tenho outra musica em mente": colado na lista, como a saida dela */
+.marcha-lista>.cta{margin-top:calc(var(--s3) * -1)}
 .citacao{font-family:var(--display);font-style:italic;font-size:var(--t-d3);line-height:1.3;
   color:var(--laranja);max-width:28ch}
 
@@ -415,7 +426,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 /* ---------- FAQ ---------- */
 .cena-faq{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:var(--s5)}
 .faq-item{border-top:1px solid var(--linha)}
-.faq-item:last-child{border-bottom:1px solid var(--linha)}
+.faq-item:last-of-type{border-bottom:1px solid var(--linha)}   /* last-of-type: o ultimo filho agora e o link "Minha duvida e outra" */
+.faq-outra{margin-top:var(--s3)}
 .faq-botao{
   width:100%;background:none;border:0;cursor:pointer;text-align:left;color:inherit;
   display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s3);
@@ -433,6 +445,35 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 .faq-corpo p{color:var(--chumbo-70);max-width:62ch;padding-bottom:var(--s3)}
 .faq-foto{margin-top:var(--s4);max-width:380px;aspect-ratio:4/5;overflow:hidden;background:var(--chumbo)}
 .faq-foto img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- como funciona: tres passos numa linha do tempo ----------
+   Familia de layout nova (a pagina nao repete familia): os passos ficam lado a lado em larguras
+   diferentes, todos com o topo na mesma linha, e um fio laranja atravessa os numeros como
+   estacoes. O fundo creme atras de cada numero "corta" o fio. O fio se desenha da esquerda
+   para a direita ao entrar (so transform). No celular o fio fica na vertical, a esquerda. */
+.cena-passos{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s5)}
+.passos-cabeca{display:flex;flex-direction:column;gap:var(--s3)}
+.passos-cabeca h2{max-width:14ch}
+.passos{--np:clamp(2.6rem,3.8vw,3.6rem);position:relative;width:100%;
+  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4.2fr) minmax(0,3.6fr);column-gap:var(--s5)}
+.passos[data-entra]{opacity:1;transform:none}
+.passos::before{content:"";position:absolute;left:0;right:0;top:calc(var(--np) * .55);height:1px;
+  background:var(--laranja);transform:scaleX(0);transform-origin:left center;transition:transform 1.6s var(--facil)}
+.passos.visivel::before{transform:scaleX(1)}
+.passo{position:relative}
+.passo .num{display:inline-block;position:relative;padding-right:.35em;background:var(--offwhite);
+  font-family:var(--display);font-size:var(--np);line-height:1.1;color:var(--laranja);font-variant-numeric:tabular-nums}
+.passo-nome{font-family:var(--display);font-weight:400;font-size:var(--t-d3);line-height:1.15;margin-top:var(--s3)}
+.passo p{color:var(--chumbo-70);max-width:30ch;margin-top:.5em}
+@media(max-width:860px){
+  .passos{grid-template-columns:minmax(0,1fr);row-gap:var(--s4);padding-left:calc(var(--np) * 1.25)}
+  .passos::before{left:calc(var(--np) * .42);right:auto;top:.4em;bottom:.4em;width:1px;height:auto;
+    transform:scaleY(0);transform-origin:center top}
+  .passos.visivel::before{transform:scaleY(1)}
+  .passo .num{position:absolute;left:calc(var(--np) * -1.25);top:0;width:calc(var(--np) * .84);
+    padding:.1em 0;text-align:center;font-size:calc(var(--np) * .62)}
+  .passo-nome{margin-top:0}
+}
 
 /* ---------- fechamento: a "capa" do manual — foto quente e escura, marca creme ---------- */
 .fechamento{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);
@@ -554,6 +595,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   .revelacao{--p:1 !important}
   [data-entra]{opacity:1 !important;transform:none !important}
+  .passos::before{transform:none !important}
 }
 </style>
 </head>
@@ -568,7 +610,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   </svg>
 </div>
 
-<a class="cta-fixo" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#">Falar no WhatsApp</a>
+<a class="cta-fixo" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#">Falar no WhatsApp</a>
 
 <header class="topo">
   <a class="marca-topo" href="#topo" aria-label="4°4 Group — início">
@@ -579,7 +621,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <a class="oculta-mob" href="#entrada">A entrada</a>
     <a class="oculta-mob" href="#formacao">A formação</a>
     <a class="oculta-mob" href="#duvidas">Dúvidas</a>
-    <a class="cta oculta-mob" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#">Orçamento <span class="seta">&rarr;</span></a>
+    <a class="cta oculta-mob" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#">Orçamento <span class="seta">&rarr;</span></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
       <span class="burger-ico"><span></span></span>
     </button>
@@ -588,12 +630,12 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 
 <div class="menu-movel escuro" id="menu-movel" inert>
   <nav aria-label="Menu principal">
-    <a href="#entrada"><span class="num">01</span>A entrada</a>
-    <a href="#formacao"><span class="num">02</span>A formação</a>
-    <a href="#duvidas"><span class="num">03</span>Dúvidas</a>
+    <a href="#entrada"><span class="num">02</span>A entrada</a>
+    <a href="#formacao"><span class="num">05</span>A formação</a>
+    <a href="#duvidas"><span class="num">07</span>Dúvidas</a>
   </nav>
   <div class="rodape-menu">
-    <a class="cta-solido" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento." href="#"><span>Falar no WhatsApp</span></a>
+    <a class="cta-solido" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#"><span>Falar no WhatsApp</span></a>
   </div>
   <div class="credito-menu">
     <a href="https://www.instagram.com/4.4group" target="_blank" rel="noopener">@4.4group</a>
@@ -614,10 +656,13 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       <div class="hero-piano" data-entra="baixo" aria-hidden="true">
         <img src="assets/piano-recorte.webp" alt="" width="1488" height="944" fetchpriority="high">
       </div>
-      <p class="hero-citacao" data-entra="esq" data-atraso="3">Casamentos, cerimônias e recepções.</p>
-      <a class="cta-solido" data-entra="baixo" data-atraso="3"
-         data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento para o meu casamento."
-         href="#"><span>Ver disponibilidade e orçamento</span></a>
+      <p class="hero-citacao" data-entra="esq" data-atraso="3"><span>Você imagina a música.</span> <span>A gente monta a formação.</span></p>
+      <div class="hero-acao" data-entra="baixo" data-atraso="3">
+        <a class="cta-solido"
+           data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento para o meu casamento.&#10;Data: &#10;Cidade e local: "
+           href="#"><span>Ver disponibilidade e orçamento</span></a>
+        <p class="hero-nota">Mande a data e a cidade. A conversa começa no WhatsApp.</p>
+      </div>
     </div>
   </section>
 
@@ -626,7 +671,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <div class="texto">
       <p class="rotulo" data-entra="esq"><b>01</b> Antes do sim</p>
       <h2 class="display d1" data-entra="esq" data-atraso="1">Antes mesmo do primeiro olhar, a música já começa a contar uma história.</h2>
-      <p class="corpo" data-entra="esq" data-atraso="2">O prelúdio, a chegada dos convidados, a espera. Muito antes do altar, é a música que avisa a todo mundo que aquele dia não é um dia qualquer.</p>
+      <p class="corpo" data-entra="esq" data-atraso="2">Os convidados chegam, os lugares se enchem, alguém olha para a porta. Antes de qualquer palavra, é a música que diz que vai começar.</p>
       <a class="cta" data-entra="esq" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria falar sobre a música da minha cerimônia."
          href="#">Quero essa trilha na minha cerimônia <span class="seta">&rarr;</span></a>
@@ -673,6 +718,9 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
             data-drive="1Fl9-XsgoMeWNQscCQ1S32COdTzVEMAW2" data-poster="assets/poster-construir.jpg"
             data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Eu Vou Construir na minha entrada."><span class="num">04</span><span class="nome">Eu Vou Construir</span></button></li>
       </ol>
+      <a class="cta" data-entra="baixo" data-atraso="1"
+         data-zap="Oi! Vim pelo site da 4°4 Group. Queria saber se dá para fazer a minha entrada com outra música: "
+         href="#">Tenho outra música em mente <span class="seta">&rarr;</span></a>
       <p class="citacao" data-entra="baixo" data-atraso="2">Uma combinação que emociona e transforma esse momento em adoração.</p>
     </div>
   </section>
@@ -685,9 +733,9 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
            alt="Dupla exposição: a silhueta de um saxofone com os noivos descendo a escadaria revelados na campana.">
     </figure>
     <div class="texto">
-      <p class="rotulo" data-entra="dir"><b>03</b> Quando não cabe em palavras</p>
+      <p class="rotulo" data-entra="dir"><b>03</b> Depois do sim</p>
       <h2 class="display d1" data-entra="dir" data-atraso="1">Alguns momentos merecem mais do que palavras. Merecem uma trilha sonora à altura.</h2>
-      <p class="corpo" data-entra="dir" data-atraso="2">A saída dos noivos, o primeiro brinde. São segundos que ninguém ensaia duas vezes — e que a música sustenta inteiros.</p>
+      <p class="corpo" data-entra="dir" data-atraso="2">A saída dos noivos, o primeiro brinde. São segundos que ninguém ensaia duas vezes, e a música sustenta cada um deles.</p>
       <a class="cta" data-entra="dir" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria montar a trilha dos momentos principais do meu casamento."
          href="#">Quero esse momento assim <span class="seta">&rarr;</span></a>
@@ -712,7 +760,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     </figure>
     <div class="prato-legenda">
       <p data-entra="baixo">E quando a música começa, cada segundo vira uma lembrança. A tia que canta junto, a mesa inteira no refrão.</p>
-      <p data-entra="baixo" data-atraso="1">A recepção pede outro repertório e outra energia — e pede gente que saiba ler o salão e virar a chave na hora certa.</p>
+      <p data-entra="baixo" data-atraso="1">A recepção pede outro repertório e outra energia. E pede gente que saiba ler o salão e virar a chave na hora certa.</p>
     </div>
   </section>
 
@@ -722,7 +770,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <div class="formacao-intro">
       <p class="rotulo" data-entra="esq"><b>05</b> A formação</p>
       <h2 class="display d1" data-entra="esq" data-atraso="1">A formação é sua.</h2>
-      <p class="corpo" data-entra="esq" data-atraso="2">Você diz o que imaginou para o seu dia — e a gente monta o time em volta disso. Instrumentos e vozes se combinam do jeito que a sua cerimônia pedir.</p>
+      <p class="corpo" data-entra="esq" data-atraso="2">Instrumentos e vozes se combinam do jeito que a sua cerimônia pedir. Se você ainda não sabe quais, a gente sugere.</p>
       <a class="cta" data-entra="esq" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria montar a formação para o meu casamento."
          href="#">Quero montar a minha formação <span class="seta">&rarr;</span></a>
@@ -730,18 +778,40 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <ol class="lista-formacao">
       <li data-entra="dir"><span class="num">01</span><span><span class="nome">Violino</span><span class="det">O clássico da entrada. Carrega a cerimônia inteira sozinho quando precisa.</span></span></li>
       <li data-entra="dir" data-atraso="1"><span class="num">02</span><span><span class="nome">Cello</span><span class="det">O grave que dá corpo. Com violino, vira trilha de cinema.</span></span></li>
-      <li data-entra="dir" data-atraso="2"><span class="num">03</span><span><span class="nome">Harpa</span><span class="det">Para quem quer o som de cerimônia mais delicado que existe.</span></span></li>
+      <li data-entra="dir" data-atraso="2"><span class="num">03</span><span><span class="nome">Harpa</span><span class="det">Para a cerimônia que pede delicadeza.</span></span></li>
       <li data-entra="dir" data-atraso="3"><span class="num">04</span><span><span class="nome">Piano</span><span class="det">A base que acompanha qualquer voz e qualquer repertório.</span></span></li>
-      <li data-entra="dir" data-atraso="2"><span class="num">05</span><span><span class="nome">Sax</span><span class="det">Entra na saída dos noivos e na festa. É ele que muda o clima.</span></span></li>
-      <li data-entra="dir" data-atraso="3"><span class="num">06</span><span><span class="nome">Vozes</span><span class="det">Cantoras e cantores de estilos diferentes — você escolhe o timbre do seu dia.</span></span></li>
+      <li data-entra="dir" data-atraso="2"><span class="num">05</span><span><span class="nome">Sax</span><span class="det">Acompanha a saída dos noivos e segue para a festa. É ele que muda o clima.</span></span></li>
+      <li data-entra="dir" data-atraso="3"><span class="num">06</span><span><span class="nome">Vozes</span><span class="det">Cantoras e cantores de estilos diferentes. Você escolhe o timbre do seu dia.</span></span></li>
     </ol>
   </section>
 
-  <!-- ============ CENA 7 — DÚVIDAS ============ -->
+  <!-- ============ CENA 7 — COMO FUNCIONA ============ -->
+  <section class="secao cena-passos" id="como-funciona">
+    <div class="passos-cabeca">
+      <p class="rotulo" data-entra="esq"><b>06</b> Como funciona</p>
+      <h2 class="display d1" data-entra="esq" data-atraso="1">O que acontece depois do oi.</h2>
+    </div>
+    <ol class="passos" data-entra="fio">
+      <li class="passo" data-entra="dir" data-atraso="1"><span class="num">01</span>
+        <h3 class="passo-nome">Você conta</h3>
+        <p>A data, a cidade e a música que imaginou. Se ainda não souber, comece só pela data.</p></li>
+      <li class="passo" data-entra="dir" data-atraso="2"><span class="num">02</span>
+        <h3 class="passo-nome">A gente propõe</h3>
+        <p>Uma formação para o seu dia, com o orçamento.</p></li>
+      <li class="passo" data-entra="dir" data-atraso="3"><span class="num">03</span>
+        <h3 class="passo-nome">Vocês combinam</h3>
+        <p>Com tudo acertado, a data fica reservada.</p></li>
+    </ol>
+    <a class="cta" data-entra="baixo" data-atraso="2"
+       data-zap="Oi! Vim pelo site da 4°4 Group e queria saber se a minha data está livre.&#10;Data: &#10;Cidade e local: "
+       href="#">Começar pela minha data <span class="seta">&rarr;</span></a>
+  </section>
+
+  <!-- ============ CENA 8 — DÚVIDAS ============ -->
   <section class="secao cena-faq" id="duvidas">
     <div>
-      <p class="rotulo" data-entra="esq"><b>06</b> Dúvidas frequentes</p>
-      <h2 class="display d1" data-entra="esq" data-atraso="1" style="margin-top:var(--s3)">Antes de chamar no WhatsApp.</h2>
+      <p class="rotulo" data-entra="esq"><b>07</b> Dúvidas frequentes</p>
+      <h2 class="display d1" data-entra="esq" data-atraso="1" style="margin-top:var(--s3)">Para decidir com calma.</h2>
       <figure class="faq-foto" data-entra="esq" data-atraso="2">
         <img src="assets/foto-aliancas.jpg" width="800" height="1000" loading="lazy" decoding="async"
              alt="Alianças douradas sobre fundo escuro, com pontos de luz desfocados.">
@@ -750,24 +820,27 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <div>
       <div class="faq-item">
         <button class="faq-botao" aria-expanded="false">Dá para pedir uma música que não está no repertório?<span class="faq-sinal" aria-hidden="true"></span></button>
-        <div class="faq-corpo"><div><p>Dá. A Marcha Nupcial com <em>Escolhi te Esperar</em> e com <em>Bondade de Deus</em> nasceram exatamente assim. Manda a música que você imaginou e a gente avalia o arranjo para a formação escolhida.</p></div></div>
+        <div class="faq-corpo"><div><p>Pode pedir. Manda a música pelo WhatsApp e a gente avalia como ela funciona na formação que você escolher.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-botao" aria-expanded="false">Como funciona a reserva da data?<span class="faq-sinal" aria-hidden="true"></span></button>
-        <div class="faq-corpo"><div><p>A data só fica reservada depois de confirmada com a gente. Como fim de semana em alta temporada esgota cedo, o melhor caminho é chamar no WhatsApp com a data em mãos para checar a disponibilidade antes de qualquer outra coisa.</p></div></div>
+        <div class="faq-corpo"><div><p>Comece mandando a data e a cidade pelo WhatsApp. A gente confere a disponibilidade e explica como fica a reserva.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-botao" aria-expanded="false">Vocês tocam na cerimônia e também na festa?<span class="faq-sinal" aria-hidden="true"></span></button>
-        <div class="faq-corpo"><div><p>Sim — e são duas coisas diferentes. A cerimônia costuma pedir uma formação mais enxuta e instrumental; a recepção pede outro repertório e outra energia. Dá para contratar só uma das duas ou as duas juntas.</p></div></div>
+        <div class="faq-corpo"><div><p>Sim, tocamos em cerimônias e recepções. Conte o que você imaginou para cada momento e a gente sugere a formação.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Em quais cidades vocês atendem?<span class="faq-sinal" aria-hidden="true"></span></button>
-        <div class="faq-corpo"><div><p>Atendemos Recife e região metropolitana, e também casamentos fora do estado. Para eventos mais distantes, o deslocamento entra no orçamento — manda o local no WhatsApp que a gente te passa certinho.</p></div></div>
+        <button class="faq-botao" aria-expanded="false">Vocês atendem a minha cidade?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <div class="faq-corpo"><div><p>Mande a cidade e o local da cerimônia, e a gente confirma o atendimento para a sua data.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-botao" aria-expanded="false">Quanto custa?<span class="faq-sinal" aria-hidden="true"></span></button>
-        <div class="faq-corpo"><div><p>Depende da formação, da duração e do local — por isso não trabalhamos com tabela fechada. Diga a data, a cidade e o que você imaginou, e a gente monta um orçamento para o seu caso.</p></div></div>
+        <div class="faq-corpo"><div><p>O valor depende da formação, da duração e do local. Diga a data, a cidade e o que você imaginou, e a gente monta um orçamento para o seu casamento.</p></div></div>
       </div>
+      <a class="cta faq-outra" data-entra="baixo"
+         data-zap="Oi! Vim pelo site da 4°4 Group e fiquei com uma dúvida: "
+         href="#">Minha dúvida é outra <span class="seta">&rarr;</span></a>
     </div>
   </section>
 
@@ -784,10 +857,10 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       <img src="assets/marca-1.png" alt="4°4 Group" width="1018" height="548">
       <p class="tagline"><span>Música</span><i></i><span>Eventos</span><i></i><span>Experiências</span></p>
     </div>
-    <h2 class="display d1" data-entra="baixo" data-atraso="1">Vamos conversar sobre o seu dia.</h2>
-    <p class="corpo" data-entra="baixo" data-atraso="2">Diga a data e o lugar. A gente volta com a disponibilidade e com uma ideia de formação para a sua cerimônia.</p>
+    <h2 class="display d1" data-entra="baixo" data-atraso="1">Conte como você imaginou o seu dia.</h2>
+    <p class="corpo" data-entra="baixo" data-atraso="2">Comece pela data e pelo lugar. O resto a gente vê junto.</p>
     <a class="cta-solido" data-entra="baixo" data-atraso="3"
-       data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a música do meu casamento."
+       data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a música do meu casamento.&#10;Data: &#10;Cidade e local: "
        href="#"><span>Falar com a 4°4 no WhatsApp</span></a>
 
     <div class="rodape">
