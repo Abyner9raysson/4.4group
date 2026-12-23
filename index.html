@@ -821,12 +821,9 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   });
 
   /* ---- palco da Marcha: video hospedado no Google Drive ----
-     Um clique so: o player do Drive entra sozinho quando o palco chega perto da tela
-     (quem nao rola ate aqui nao baixa o ~1 MB do player) e o play e o do proprio Drive.
-     O Drive ignora autoplay, por isso nao ha mais o nosso botao: ele so dava o 1o clique.
-     O poster fica embaixo do iframe e aparece enquanto o Drive carrega.
-     O link de play continua no HTML so para quem esta sem JavaScript.
-     Trocar de faixa troca o poster e o video no player.
+     O iframe do Drive so entra no clique (fachada): sem isso a pagina baixaria o player
+     do Drive (~1 MB de script) para todo visitante, assistindo ou nao.
+     Trocar de faixa troca o poster; se o player ja estiver aberto, troca o video nele.
      O CTA embaixo do palco acompanha a musica escolhida. ---- */
   var palcoQuadro = document.getElementById('palco-quadro');
   var poster = document.getElementById('palco-poster');
@@ -843,19 +840,15 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     ifr.title = 'Marcha Nupcial com ' + f.querySelector('.nome').textContent;
     ifr.setAttribute('allow', 'autoplay; fullscreen');
     ifr.setAttribute('allowfullscreen', '');
-    if(!antigo) palcoQuadro.appendChild(ifr);
+    if(!antigo){
+      palcoQuadro.appendChild(ifr);
+      play.hidden = true;
+      poster.hidden = true;
+    }
   }
 
   if(palcoQuadro && play && faixas.length){
-    play.hidden = true;
-    if('IntersectionObserver' in window){
-      var vigia = new IntersectionObserver(function(es){
-        if(es[0].isIntersecting){ vigia.disconnect(); abrirPlayer(atual); }
-      }, {rootMargin:'600px 0px'});
-      vigia.observe(palcoQuadro);
-    } else {
-      abrirPlayer(atual);
-    }
+    play.addEventListener('click', function(e){ e.preventDefault(); abrirPlayer(atual); });
     faixas.forEach(function(f){
       f.addEventListener('click', function(){
         if(f === atual) return;
