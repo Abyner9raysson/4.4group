@@ -395,7 +395,7 @@ body[data-menu-aberto] .cta-fixo,body[data-menu-aberto] .ao-topo{opacity:0;visib
   display:flex;flex-direction:column;gap:var(--s3)}
 .palco-quadro{position:relative;aspect-ratio:9/16;overflow:hidden;background:#111;
   box-shadow:0 46px 90px -38px rgba(31,31,31,.75)}
-.palco-quadro img,.palco-quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.palco-quadro img,.palco-quadro video{position:absolute;inset:0;width:100%;height:100%;border:0}
 .palco-quadro img{object-fit:cover}
 /* play no centro: o video ja traz o titulo queimado no alto e a logo embaixo — o meio
    (as maos no piano) e a unica area livre. O nome da musica vai so para o leitor de tela. */
@@ -636,6 +636,7 @@ body[data-menu-aberto] .cta-fixo,body[data-menu-aberto] .ao-topo{opacity:0;visib
 .form-envio{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
 button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 .form-nota{font-size:.88em;line-height:1.45;color:var(--offwhite-72);max-width:30ch}
+.form-privacidade{flex:1 0 100%;max-width:none;text-wrap:pretty}
 @media(max-width:560px){
   .form-orc{grid-template-columns:minmax(0,1fr);row-gap:var(--s3)}
   .form-envio .cta-solido{width:100%;justify-content:center}
@@ -850,12 +851,12 @@ html:not(.js) .faq-botao{cursor:auto}
       <p class="rotulo" data-entra="baixo"><b>02</b> A entrada</p>
       <h2 class="display d1" data-entra="baixo" data-atraso="1">E se a sua entrada no altar fosse ao som da Marcha Nupcial com&hellip;</h2>
     </div>
-    <!-- palco: o video so carrega no clique (fachada). Sem JS, o link abre o video no Drive. -->
+    <!-- palco: o video so carrega no clique (fachada). Sem JS, o link abre o arquivo no player do navegador. -->
     <div class="palco" data-entra="esq" data-atraso="1">
       <div class="palco-quadro" id="palco-quadro">
         <img id="palco-poster" src="assets/poster-escolhi.webp" width="600" height="1067" loading="lazy" decoding="async"
              alt="Mãos ao piano, em luz baixa, tocando a Marcha Nupcial com Escolhi te Esperar.">
-        <a class="play" id="palco-play" href="https://drive.google.com/file/d/19fKBR_SgOH8VF2sxijXD_74_byR8YPzB/view" target="_blank" rel="noopener">
+        <a class="play" id="palco-play" href="assets/marcha/escolhi.mp4">
           <span class="play-botao" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M0 0L20 11L0 22Z"/></svg></span>
           <span class="play-texto">Ouvir a entrada<span class="so-leitor">: Marcha Nupcial com <span id="palco-nome">Escolhi te Esperar</span></span></span>
         </a>
@@ -867,16 +868,16 @@ html:not(.js) .faq-botao{cursor:auto}
     <div class="marcha-lista">
       <ol class="repertorio" aria-label="Escolha a música da entrada">
         <li data-entra="dir" data-atraso="1"><button class="faixa" type="button" aria-pressed="true" aria-controls="palco-quadro"
-            data-drive="19fKBR_SgOH8VF2sxijXD_74_byR8YPzB" data-poster="assets/poster-escolhi.webp"
+            data-arquivo="assets/marcha/escolhi.mp4" data-poster="assets/poster-escolhi.webp"
             data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Escolhi te Esperar na minha entrada."><span class="num">01</span><span class="nome">Escolhi te Esperar</span></button></li>
         <li data-entra="dir" data-atraso="2"><button class="faixa" type="button" aria-pressed="false" aria-controls="palco-quadro"
-            data-drive="14wTfD4DVkHS_oP7pVT3oMT-jhG0W__UV" data-poster="assets/poster-bondade.webp"
+            data-arquivo="assets/marcha/bondade.mp4" data-poster="assets/poster-bondade.webp"
             data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Bondade de Deus na minha entrada."><span class="num">02</span><span class="nome">Bondade de Deus</span></button></li>
         <li data-entra="dir" data-atraso="3"><button class="faixa" type="button" aria-pressed="false" aria-controls="palco-quadro"
-            data-drive="1EklIxbSxaI4CUXFa54lPugfnMwRPZuxk" data-poster="assets/poster-oceanos.webp"
+            data-arquivo="assets/marcha/oceanos.mp4" data-poster="assets/poster-oceanos.webp"
             data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Oceanos na minha entrada."><span class="num">03</span><span class="nome">Oceanos</span></button></li>
         <li data-entra="dir" data-atraso="4"><button class="faixa" type="button" aria-pressed="false" aria-controls="palco-quadro"
-            data-drive="1Fl9-XsgoMeWNQscCQ1S32COdTzVEMAW2" data-poster="assets/poster-construir.webp"
+            data-arquivo="assets/marcha/construir.mp4" data-poster="assets/poster-construir.webp"
             data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Eu Vou Construir na minha entrada."><span class="num">04</span><span class="nome">Eu Vou Construir</span></button></li>
       </ol>
       <a class="cta" data-entra="baixo" data-atraso="1"
@@ -1110,6 +1111,7 @@ html:not(.js) .faq-botao{cursor:auto}
         <div class="form-envio">
           <button class="cta-solido" type="submit"><span>Enviar pelo WhatsApp</span></button>
           <p class="form-nota">A mensagem abre pronta no WhatsApp. Você confere e envia.</p>
+          <p class="form-nota form-privacidade">O site não guarda o que você escreve aqui. A gente usa só para responder ao seu pedido.</p>
         </div>
       </form>
       <noscript><a class="cta-solido" href="https://wa.me/5581997189420"><span>Falar no WhatsApp</span></a></noscript>
@@ -1157,10 +1159,29 @@ html:not(.js) .faq-botao{cursor:auto}
     el.target = '_blank'; el.rel = 'noopener';
   });
 
-  /* ---- palco da Marcha: video hospedado no Google Drive ----
-     O iframe do Drive so entra no clique (fachada): sem isso a pagina baixaria o player
-     do Drive (~1 MB de script) para todo visitante, assistindo ou nao.
-     Trocar de faixa troca o poster; se o player ja estiver aberto, troca o video nele.
+  /* ---- videos do site: o <video> so nasce no clique, e o mesmo clique ja toca ---- */
+  function criarVideo(caixa, src, nome, capa){
+    var v = document.createElement('video');
+    v.controls = true; v.playsInline = true;
+    v.setAttribute('playsinline', '');
+    caixa.appendChild(v);
+    tocarVideo(v, src, nome, capa);
+    v.focus({preventScroll:true});
+    return v;
+  }
+  function tocarVideo(v, src, nome, capa){
+    v.setAttribute('aria-label', nome);
+    v.poster = capa; v.src = src;
+    var t = v.play();
+    if(t && t.catch) t.catch(function(){});   /* navegador que recusar mostra o play do proprio player */
+  }
+  /* um som por vez: ao tocar um video, os outros pausam */
+  document.addEventListener('play', function(e){
+    Array.prototype.forEach.call(document.querySelectorAll('video'), function(v){ if(v !== e.target) v.pause(); });
+  }, true);
+
+  /* ---- palco da Marcha ----
+     Trocar de faixa troca o poster; se o video ja estiver aberto, a musica nova toca nele.
      O CTA embaixo do palco acompanha a musica escolhida. ---- */
   var palcoQuadro = document.getElementById('palco-quadro');
   var poster = document.getElementById('palco-poster');
@@ -1171,17 +1192,13 @@ html:not(.js) .faq-botao{cursor:auto}
   var atual  = faixas[0];
 
   function abrirPlayer(f){
-    var antigo = palcoQuadro.querySelector('iframe');
-    var ifr = antigo || document.createElement('iframe');
-    ifr.src = 'https://drive.google.com/file/d/' + f.getAttribute('data-drive') + '/preview';
-    ifr.title = 'Marcha Nupcial com ' + f.querySelector('.nome').textContent;
-    ifr.setAttribute('allow', 'autoplay; fullscreen');
-    ifr.setAttribute('allowfullscreen', '');
-    if(!antigo){
-      palcoQuadro.appendChild(ifr);
-      play.hidden = true;
-      poster.hidden = true;
-    }
+    var aberto = palcoQuadro.querySelector('video');
+    var src = f.getAttribute('data-arquivo'), capa = f.getAttribute('data-poster');
+    var nome = 'Marcha Nupcial com ' + f.querySelector('.nome').textContent;
+    if(aberto) return tocarVideo(aberto, src, nome, capa);
+    criarVideo(palcoQuadro, src, nome, capa);
+    play.hidden = true;
+    poster.hidden = true;
   }
 
   if(palcoQuadro && play && faixas.length){
@@ -1196,10 +1213,10 @@ html:not(.js) .faq-botao{cursor:auto}
         nomeP.textContent = nome;
         poster.src = f.getAttribute('data-poster');
         poster.alt = 'Mãos ao piano, em luz baixa, tocando a Marcha Nupcial com ' + nome + '.';
-        play.href = 'https://drive.google.com/file/d/' + f.getAttribute('data-drive') + '/view';
+        play.href = f.getAttribute('data-arquivo');
         ctaP.setAttribute('data-zap', f.getAttribute('data-zap'));
         ctaP.href = linkZap(f.getAttribute('data-zap'));
-        if(palcoQuadro.querySelector('iframe')) abrirPlayer(f);
+        if(palcoQuadro.querySelector('video')) abrirPlayer(f);
       });
     });
   }
@@ -1208,18 +1225,10 @@ html:not(.js) .faq-botao{cursor:auto}
   Array.prototype.forEach.call(document.querySelectorAll('.play[data-video]'), function(p){
     p.addEventListener('click', function(e){
       e.preventDefault();
-      var v = document.createElement('video');
-      v.controls = true; v.playsInline = true;
-      v.setAttribute('playsinline', '');
-      v.setAttribute('aria-label', p.getAttribute('data-video'));
-      v.poster = p.parentNode.querySelector('img').currentSrc;
-      v.src = p.href;
-      p.parentNode.appendChild(v);
-      p.parentNode.querySelector('img').hidden = true;
+      var capa = p.parentNode.querySelector('img');
+      criarVideo(p.parentNode, p.href, p.getAttribute('data-video'), capa.currentSrc);
+      capa.hidden = true;
       p.hidden = true;
-      var t = v.play();
-      if(t && t.catch) t.catch(function(){});   /* navegador que recusar mostra o play do proprio player */
-      v.focus({preventScroll:true});
     });
   });
 
