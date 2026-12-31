@@ -442,6 +442,58 @@ body[data-menu-aberto] .cta-fixo,body[data-menu-aberto] .ao-topo{opacity:0;visib
 .lista-formacao .nome{font-family:var(--display);font-size:var(--t-d3);line-height:1.1;display:block}
 .lista-formacao .det{color:var(--marrom);font-size:.94em;line-height:1.5;display:block;margin-top:.35em}
 
+/* ---------- no palco: mural de um evento real (video + fotos) ----------
+   Cada evento e um bloco .mural: um video em pe e cinco fotos (a segunda, larga). No computador as
+   fotos fecham na mesma altura do video. Para um evento novo, repita o bloco com os arquivos 02-*. */
+.cena-palco{display:flex;flex-direction:column;gap:var(--s5)}
+.vivo-cabeca{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s3) var(--s5);align-items:end}
+.vivo-cabeca>div{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
+.vivo-cabeca .rotulo{align-self:stretch}
+.vivo-cabeca h2{max-width:13ch;text-wrap:balance}
+.mural{display:grid;grid-template-columns:minmax(0,1fr) min(30.5%,500px);gap:10px}
+.mural-video{order:2;position:relative;aspect-ratio:9/16;overflow:hidden;background:#111}
+.mural-video img,.mural-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mural-video [hidden]{display:none}
+.mural-video .play{justify-content:flex-end;padding:0 var(--s2) 24%;text-align:center;
+  background:linear-gradient(0deg,rgba(31,31,31,.82) 0%,rgba(31,31,31,0) 58%)}
+.play-tempo{display:block;margin-top:.5em;font-weight:400;letter-spacing:.08em;text-transform:none;color:var(--offwhite-72)}
+.fotos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px}
+.fotos li{grid-column:span 2;min-width:0}
+.fotos .larga{grid-column:span 4}
+.foto{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#111;text-decoration:none;color:var(--offwhite)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .9s var(--facil)}
+.foto:hover img,.foto:focus-visible img{transform:scale(1.035)}
+.foto::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(31,31,31,.8),rgba(31,31,31,0))}
+.foto span{position:absolute;z-index:1;left:16px;bottom:12px;font-family:var(--display);font-size:var(--t-d3);line-height:1.15}
+@media(max-width:1000px){
+  .vivo-cabeca{grid-template-columns:minmax(0,1fr)}
+  .mural{grid-template-columns:minmax(0,1fr) 42%}
+  .fotos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-flow:dense}
+  .fotos li{grid-column:span 1}
+  .fotos .larga{grid-column:span 2}
+}
+@media(max-width:620px){
+  .mural{grid-template-columns:minmax(0,1fr)}
+  .mural-video{order:0;width:min(100%,420px)}
+  .fotos{grid-template-rows:none}
+  .foto{height:auto;aspect-ratio:5/6}
+  .fotos .larga .foto{aspect-ratio:5/3}
+  .foto span{left:12px;bottom:9px}
+}
+/* foto ampliada: <dialog> nativo (Esc fecha e o foco volta para a foto). Sem script, o link abre a imagem */
+.visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;overflow:hidden;
+  color:var(--offwhite);background:var(--chumbo);touch-action:pinch-zoom;
+  padding:max(var(--s2),env(safe-area-inset-top)) max(var(--s2),env(safe-area-inset-right)) max(var(--s2),env(safe-area-inset-bottom)) max(var(--s2),env(safe-area-inset-left))}
+.visor[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--s2);justify-items:center}
+.visor::backdrop{background:transparent}
+.visor img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;align-self:center;min-height:0;user-select:none}
+.visor-barra{display:flex;align-items:center;gap:var(--s1);width:min(100%,560px)}
+.visor-barra p{flex:1;font-family:var(--display);font-size:var(--t-d3);line-height:1.2}
+.visor-barra small{display:block;font-family:var(--sans);font-size:var(--t-rotulo);color:var(--areia);font-variant-numeric:tabular-nums}
+.visor-barra button{display:grid;place-items:center;width:52px;height:52px;padding:0;background:none;border:0;cursor:pointer;color:var(--laranja)}
+.visor-barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .4s var(--facil)}
+.visor-barra button:hover svg{transform:scale(1.18)}
+
 /* ---------- FAQ ---------- */
 .cena-faq{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:var(--s5)}
 .faq-item{border-top:1px solid var(--linha)}
@@ -727,6 +779,7 @@ html:not(.js) .faq-botao{cursor:auto}
   <nav>
     <a class="oculta-mob" href="#entrada">A entrada</a>
     <a class="oculta-mob" href="#formacao">A formação</a>
+    <a class="oculta-mob" href="#no-palco">No palco</a>
     <a class="oculta-mob" href="#duvidas">Dúvidas</a>
     <a class="cta oculta-mob" href="#orcamento">Orçamento <span class="seta">&rarr;</span></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
@@ -739,7 +792,8 @@ html:not(.js) .faq-botao{cursor:auto}
   <nav aria-label="Menu principal">
     <a href="#entrada"><span class="num">02</span>A entrada</a>
     <a href="#formacao"><span class="num">05</span>A formação</a>
-    <a href="#duvidas"><span class="num">07</span>Dúvidas</a>
+    <a href="#no-palco"><span class="num">06</span>No palco</a>
+    <a href="#duvidas"><span class="num">08</span>Dúvidas</a>
   </nav>
   <div class="rodape-menu">
     <a class="cta-solido" href="#orcamento"><span>Pedir orçamento</span></a>
@@ -886,14 +940,52 @@ html:not(.js) .faq-botao{cursor:auto}
       <li data-entra="dir" data-atraso="2"><span class="num">03</span><span><span class="nome">Harpa</span><span class="det">Para a cerimônia que pede delicadeza.</span></span></li>
       <li data-entra="dir" data-atraso="3"><span class="num">04</span><span><span class="nome">Piano</span><span class="det">A base que acompanha qualquer voz e qualquer repertório.</span></span></li>
       <li data-entra="dir" data-atraso="2"><span class="num">05</span><span><span class="nome">Sax</span><span class="det">Acompanha a saída dos noivos e segue para a festa. É ele que muda o clima.</span></span></li>
-      <li data-entra="dir" data-atraso="3"><span class="num">06</span><span><span class="nome">Vozes</span><span class="det">Cantoras e cantores de estilos diferentes. Você escolhe o timbre do seu dia.</span></span></li>
+      <li data-entra="dir" data-atraso="3"><span class="num">06</span><span><span class="nome">Guitarra</span><span class="det">Do dedilhado na cerimônia ao solo na festa.</span></span></li>
+      <li data-entra="dir" data-atraso="2"><span class="num">07</span><span><span class="nome">Baixo</span><span class="det">Pouca gente repara. Todo mundo sente quando falta.</span></span></li>
+      <li data-entra="dir" data-atraso="3"><span class="num">08</span><span><span class="nome">Teclado</span><span class="det">Vai aonde o piano não cabe e leva outros timbres junto.</span></span></li>
+      <li data-entra="dir" data-atraso="2"><span class="num">09</span><span><span class="nome">Bateria</span><span class="det">A energia da recepção. Na cerimônia, só entra se você quiser.</span></span></li>
+      <li data-entra="dir" data-atraso="3"><span class="num">10</span><span><span class="nome">Vozes</span><span class="det">Cantoras e cantores de estilos diferentes. Você escolhe o timbre do seu dia.</span></span></li>
     </ol>
+  </section>
+
+  <!-- no palco: video e fotos de eventos reais. So entra aqui o que e do grupo, nunca foto de banco -->
+  <section class="secao escuro cena-palco" id="no-palco">
+    <div class="vivo-cabeca">
+      <div>
+        <p class="rotulo" data-entra="baixo"><b>06</b> No palco</p>
+        <h2 class="display d1" data-entra="baixo" data-atraso="1">É assim que a gente toca.</h2>
+      </div>
+      <div>
+        <p class="corpo" data-entra="baixo" data-atraso="2">Voz, sax, guitarra, baixo, teclado e bateria, num evento em que a gente tocou. Assista com o som ligado.</p>
+        <a class="cta" data-entra="baixo" data-atraso="3"
+           data-zap="Oi! Vim pelo site da 4°4 Group. Vi o vídeo da banda e queria vocês no meu evento."
+           href="https://wa.me/5581997189420">Quero vocês no meu evento <span class="seta">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="mural">
+      <!-- o video so baixa no clique. Sem JS, o link abre o arquivo no player do navegador -->
+      <div class="mural-video" data-entra="baixo">
+        <img src="assets/eventos/01-poster.webp" width="720" height="1280" loading="lazy" decoding="async"
+             alt="Voz ao microfone no palco, com um facho de luz ao fundo.">
+        <a class="play" href="assets/eventos/01-video.mp4" data-video="Vídeo da 4°4 Group tocando num evento">
+          <span class="play-botao" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M0 0L20 11L0 22Z"/></svg></span>
+          <span class="play-texto">Ver o vídeo<span class="play-tempo">1 min 28 s</span></span>
+        </a>
+      </div>
+      <ul class="fotos">
+        <li data-entra="baixo" data-atraso="1"><a class="foto" href="assets/eventos/01-sax-grande.webp"><img src="assets/eventos/01-sax.webp" width="600" height="720" loading="lazy" decoding="async" alt="Saxofone tocado no palco, diante de um painel iluminado com folhas desenhadas."><span>Sax</span></a></li>
+        <li class="larga" data-entra="baixo" data-atraso="2"><a class="foto" href="assets/eventos/01-guitarra-grande.webp"><img src="assets/eventos/01-guitarra.webp" width="900" height="540" loading="lazy" decoding="async" alt="Mão no braço da guitarra, de perto, em luz baixa."><span>Guitarra</span></a></li>
+        <li data-entra="baixo" data-atraso="1"><a class="foto" href="assets/eventos/01-teclado-grande.webp"><img src="assets/eventos/01-teclado.webp" width="600" height="720" loading="lazy" decoding="async" alt="Teclado tocado sob um facho de luz dourada."><span>Teclado</span></a></li>
+        <li data-entra="baixo" data-atraso="2"><a class="foto" href="assets/eventos/01-baixo-grande.webp"><img src="assets/eventos/01-baixo.webp" width="600" height="720" loading="lazy" decoding="async" alt="Baixo elétrico tocado ao lado do amplificador."><span>Baixo</span></a></li>
+        <li data-entra="baixo" data-atraso="3"><a class="foto" href="assets/eventos/01-bateria-grande.webp"><img src="assets/eventos/01-bateria.webp" width="600" height="720" loading="lazy" decoding="async" alt="Bateria no palco, com o prato em primeiro plano."><span>Bateria</span></a></li>
+      </ul>
+    </div>
   </section>
 
   <!-- como funciona -->
   <section class="secao cena-passos" id="como-funciona">
     <div class="passos-cabeca">
-      <p class="rotulo" data-entra="esq"><b>06</b> Como funciona</p>
+      <p class="rotulo" data-entra="esq"><b>07</b> Como funciona</p>
       <h2 class="display d1" data-entra="esq" data-atraso="1">O que acontece depois do oi.</h2>
     </div>
     <ol class="passos" data-entra="fio">
@@ -913,7 +1005,7 @@ html:not(.js) .faq-botao{cursor:auto}
   <!-- duvidas -->
   <section class="secao cena-faq" id="duvidas">
     <div>
-      <p class="rotulo" data-entra="esq"><b>07</b> Dúvidas frequentes</p>
+      <p class="rotulo" data-entra="esq"><b>08</b> Dúvidas frequentes</p>
       <h2 class="display d1" data-entra="esq" data-atraso="1" style="margin-top:var(--s3)">Para decidir com calma.</h2>
       <figure class="faq-foto" data-entra="esq" data-atraso="2">
         <img src="assets/foto-aliancas.webp" width="800" height="1000" loading="lazy" decoding="async"
@@ -961,7 +1053,7 @@ html:not(.js) .faq-botao{cursor:auto}
       <p class="tagline"><span>Música</span><i></i><span>Eventos</span><i></i><span>Experiências</span></p>
     </div>
     <div class="orcamento" id="orcamento">
-      <p class="rotulo" data-entra="baixo"><b>08</b> Orçamento</p>
+      <p class="rotulo" data-entra="baixo"><b>09</b> Orçamento</p>
       <h2 class="display d1" data-entra="baixo" data-atraso="1">Conte como você imaginou o seu dia.</h2>
       <p class="corpo" data-entra="baixo" data-atraso="2">Comece pela data e pelo lugar. O resto a gente vê junto.</p>
 
@@ -1001,6 +1093,10 @@ html:not(.js) .faq-botao{cursor:auto}
             <label class="chip"><input type="checkbox" name="instrumento" value="harpa"><span>Harpa</span></label>
             <label class="chip"><input type="checkbox" name="instrumento" value="piano"><span>Piano</span></label>
             <label class="chip"><input type="checkbox" name="instrumento" value="sax"><span>Sax</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="guitarra"><span>Guitarra</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="baixo"><span>Baixo</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="teclado"><span>Teclado</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="bateria"><span>Bateria</span></label>
             <label class="chip"><input type="checkbox" name="instrumento" value="vozes"><span>Vozes</span></label>
             <label class="chip"><input type="checkbox" name="instrumento" value="sugestao"><span>Ainda não sei</span></label>
           </div>
@@ -1031,6 +1127,17 @@ html:not(.js) .faq-botao{cursor:auto}
     </div>
   </section>
 </main>
+
+<!-- foto ampliada -->
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+  <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+  <div class="visor-barra">
+    <p aria-live="polite"><span></span><small></small></p>
+    <button type="button" data-passo="-1" aria-label="Foto anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H2M9 3L2 10L9 17"/></svg></button>
+    <button type="button" data-passo="1" aria-label="Próxima foto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10H18M11 3L18 10L11 17"/></svg></button>
+    <button type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3L17 17M17 3L3 17"/></svg></button>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -1092,6 +1199,69 @@ html:not(.js) .faq-botao{cursor:auto}
         ctaP.href = linkZap(f.getAttribute('data-zap'));
         if(palcoQuadro.querySelector('iframe')) abrirPlayer(f);
       });
+    });
+  }
+
+  /* ---- no palco: o video entra no clique e ja toca (um clique so) ---- */
+  Array.prototype.forEach.call(document.querySelectorAll('.play[data-video]'), function(p){
+    p.addEventListener('click', function(e){
+      e.preventDefault();
+      var v = document.createElement('video');
+      v.controls = true; v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('aria-label', p.getAttribute('data-video'));
+      v.poster = p.parentNode.querySelector('img').currentSrc;
+      v.src = p.href;
+      p.parentNode.appendChild(v);
+      p.parentNode.querySelector('img').hidden = true;
+      p.hidden = true;
+      var t = v.play();
+      if(t && t.catch) t.catch(function(){});   /* navegador que recusar mostra o play do proprio player */
+      v.focus({preventScroll:true});
+    });
+  });
+
+  /* ---- no palco: foto ampliada, com setas, teclado e arrastar para o lado ---- */
+  var visor = document.getElementById('visor');
+  var fotos = Array.prototype.slice.call(document.querySelectorAll('.foto'));
+  if(visor && visor.showModal && fotos.length){
+    var vImg = visor.querySelector('img');
+    var nFoto = 0, xIni = null;
+    function mostrarFoto(n){
+      nFoto = (n + fotos.length) % fotos.length;
+      var f = fotos[nFoto];
+      vImg.src = f.href;
+      vImg.alt = f.querySelector('img').alt;
+      visor.querySelector('p span').textContent = f.querySelector('span').textContent;
+      visor.querySelector('p small').textContent = (nFoto + 1) + ' de ' + fotos.length;
+    }
+    fotos.forEach(function(f, i){
+      f.addEventListener('click', function(e){
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return;   /* abrir em outra aba continua valendo */
+        e.preventDefault(); mostrarFoto(i); visor.showModal();
+      });
+    });
+    visor.addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if(b && b.hasAttribute('data-passo')) mostrarFoto(nFoto + Number(b.getAttribute('data-passo')));
+      else if(b || e.target === visor) visor.close();
+    });
+    visor.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight') mostrarFoto(nFoto + 1);
+      else if(e.key === 'ArrowLeft') mostrarFoto(nFoto - 1);
+      else if(!/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(e.key)) return;
+      e.preventDefault();
+    });
+    /* no Safari o toque num link nao da foco nele: sem isto, ao fechar o foco se perdia */
+    visor.addEventListener('close', function(){ fotos[nFoto].focus({preventScroll:true}); });
+    /* a pagina atras nao rola enquanto a foto esta aberta */
+    visor.addEventListener('wheel', function(e){ if(!e.ctrlKey) e.preventDefault(); }, {passive:false});
+    vImg.draggable = false;
+    visor.addEventListener('pointerdown', function(e){ xIni = e.isPrimary && !e.target.closest('button') ? e.clientX : null; });
+    visor.addEventListener('pointerup', function(e){
+      if(xIni === null) return;
+      var dx = e.clientX - xIni; xIni = null;
+      if(Math.abs(dx) > 48) mostrarFoto(nFoto + (dx < 0 ? 1 : -1));
     });
   }
 
