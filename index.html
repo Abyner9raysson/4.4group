@@ -240,12 +240,11 @@ main[id],section[id]{scroll-margin-top:clamp(82px,10vh,116px)}
 }
 .menu-movel nav{display:flex;flex-direction:column;margin-top:auto}
 .menu-movel nav a{
-  display:flex;align-items:baseline;gap:var(--s3);min-height:60px;
+  display:flex;align-items:baseline;min-height:60px;
   font-family:var(--display);font-size:var(--t-d2);line-height:1.15;color:var(--offwhite);
   text-decoration:none;padding:var(--s2) 0;border-top:1px solid var(--offwhite-16);
 }
 .menu-movel nav a:last-child{border-bottom:1px solid var(--offwhite-16)}
-.menu-movel nav a .num{color:var(--laranja);font-size:max(.5em,.72rem);font-variant-numeric:tabular-nums;min-width:1.3em}
 .menu-movel .rodape-menu{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4)}
 .menu-movel .credito-menu{
   margin-top:auto;display:flex;flex-direction:column;gap:var(--s1);
@@ -259,6 +258,9 @@ main[id],section[id]{scroll-margin-top:clamp(82px,10vh,116px)}
   font-size:var(--t-rotulo);letter-spacing:.14em;text-transform:uppercase;color:var(--areia);
 }
 @media(max-width:380px){.menu-movel nav a{font-size:var(--t-d3)}}
+/* a faixa do relogio no iPhone acompanha o menu: o Safari 26 usa o fundo do body, os outros o theme-color (corBarra) */
+body{transition:background-color .45s var(--facil)}
+body[data-menu-aberto]{background-color:var(--chumbo)}
 body[data-menu-aberto] .cta-fixo,body[data-menu-aberto] .ao-topo{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---------- hero: painel escuro com o piano rompendo a moldura ----------
@@ -790,10 +792,10 @@ html:not(.js) .faq-botao{cursor:auto}
 
 <div class="menu-movel escuro" id="menu-movel" inert>
   <nav aria-label="Menu principal">
-    <a href="#entrada"><span class="num">02</span>A entrada</a>
-    <a href="#formacao"><span class="num">05</span>A formação</a>
-    <a href="#no-palco"><span class="num">06</span>No palco</a>
-    <a href="#duvidas"><span class="num">08</span>Dúvidas</a>
+    <a href="#entrada">A entrada</a>
+    <a href="#formacao">A formação</a>
+    <a href="#no-palco">No palco</a>
+    <a href="#duvidas">Dúvidas</a>
   </nav>
   <div class="rodape-menu">
     <a class="cta-solido" href="#orcamento"><span>Pedir orçamento</span></a>
@@ -1443,6 +1445,8 @@ html:not(.js) .faq-botao{cursor:auto}
   var burger = document.getElementById('burger');
   var menu   = document.getElementById('menu-movel');
   var scrollTravado = 0;
+  var metaCor = document.querySelector('meta[name="theme-color"]');
+  function corBarra(cor){ metaCor.setAttribute('content', cor); }
 
   function travarScroll(){
     scrollTravado = window.pageYOffset;
@@ -1472,6 +1476,7 @@ html:not(.js) .faq-botao{cursor:auto}
   function abrirMenu(){
     travarScroll();
     document.body.setAttribute('data-menu-aberto','');
+    corBarra('#1F1F1F');
     menu.setAttribute('data-aberto','');
     menu.removeAttribute('inert');
     burger.setAttribute('aria-expanded','true');
@@ -1484,6 +1489,7 @@ html:not(.js) .faq-botao{cursor:auto}
   }
   function fecharMenu(semRolar){
     document.body.removeAttribute('data-menu-aberto');
+    corBarra('#F5EFE4');
     menu.removeAttribute('data-aberto');
     menu.setAttribute('inert','');
     burger.setAttribute('aria-expanded','false');
@@ -1503,6 +1509,7 @@ html:not(.js) .faq-botao{cursor:auto}
       a.addEventListener('click', function(e){
         e.preventDefault();
         document.body.removeAttribute('data-menu-aberto');
+        corBarra('#F5EFE4');
         menu.removeAttribute('data-aberto');
         menu.setAttribute('inert','');
         burger.setAttribute('aria-expanded','false');
