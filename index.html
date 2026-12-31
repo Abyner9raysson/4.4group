@@ -6,6 +6,8 @@
 <title>4°4 Group — Música para casamentos e eventos</title>
 <meta name="description" content="Há mais de 10 anos traduzindo o amor em música. Musicista e banda para cerimônias, recepções, eventos e experiências. Formação sob medida: violino, cello, harpa, piano, sax e vozes.">
 <meta name="theme-color" content="#F5EFE4">
+<!-- marca que ha JavaScript: so com ela o CSS esconde o que o script vai revelar -->
+<script>document.documentElement.className='js'</script>
 <meta property="og:title" content="4°4 Group — Música para casamentos e eventos">
 <meta property="og:description" content="Há mais de 10 anos traduzindo o amor em música.">
 <meta property="og:image" content="https://abyner9raysson.github.io/4.4group/assets/arte-violino.jpg">
@@ -444,8 +446,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   left:0;top:50%;width:16px;height:2px;transition:transform .5s var(--facil)}
 .faq-sinal::after{transform:rotate(90deg)}
 .faq-item[data-aberto] .faq-sinal::after{transform:rotate(0deg)}
-.faq-corpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--facil)}
-.faq-item[data-aberto] .faq-corpo{grid-template-rows:1fr}
+.faq-corpo{display:grid;grid-template-rows:1fr;transition:grid-template-rows .5s var(--facil)}
+.js .faq-item:not([data-aberto]) .faq-corpo{grid-template-rows:0fr}
 .faq-corpo>div{overflow:hidden}
 .faq-corpo p{color:var(--chumbo-70);max-width:62ch;padding-bottom:var(--s3)}
 .faq-foto{margin-top:var(--s4);max-width:380px;aspect-ratio:4/5;overflow:hidden;background:var(--chumbo)}
@@ -461,10 +463,11 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 .passos-cabeca h2{max-width:14ch}
 .passos{--np:clamp(2.6rem,3.8vw,3.6rem);position:relative;width:100%;
   display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4.2fr) minmax(0,3.6fr);column-gap:var(--s5)}
-.passos[data-entra]{opacity:1;transform:none}
+.js .passos[data-entra]{opacity:1;transform:none}
 .passos::before{content:"";position:absolute;left:0;right:0;top:calc(var(--np) * .55);height:1px;
-  background:var(--laranja);transform:scaleX(0);transform-origin:left center;transition:transform 1.6s var(--facil)}
-.passos.visivel::before{transform:scaleX(1)}
+  background:var(--laranja);transform-origin:left center;transition:transform 1.6s var(--facil)}
+.js .passos::before{transform:scaleX(0)}
+.js .passos.visivel::before{transform:scaleX(1)}
 .passo{position:relative}
 .passo .num{display:inline-block;position:relative;padding-right:.35em;background:var(--offwhite);
   font-family:var(--display);font-size:var(--np);line-height:1.1;color:var(--laranja);font-variant-numeric:tabular-nums}
@@ -473,8 +476,9 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 @media(max-width:860px){
   .passos{grid-template-columns:minmax(0,1fr);row-gap:var(--s4);padding-left:calc(var(--np) * 1.25)}
   .passos::before{left:calc(var(--np) * .42);right:auto;top:.4em;bottom:.4em;width:1px;height:auto;
-    transform:scaleY(0);transform-origin:center top}
-  .passos.visivel::before{transform:scaleY(1)}
+    transform-origin:center top}
+  .js .passos::before{transform:scaleY(0)}
+  .js .passos.visivel::before{transform:scaleY(1)}
   .passo .num{position:absolute;left:calc(var(--np) * -1.25);top:0;width:calc(var(--np) * .84);
     padding:.1em 0;text-align:center;font-size:calc(var(--np) * .62)}
   .passo-nome{margin-top:0}
@@ -599,15 +603,22 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 @media(max-width:560px){.cta-fixo{left:clamp(14px,2vw,28px);justify-content:center}}
 
 /* ---------- entrada direcional ---------- */
-[data-entra]{opacity:0;transition:opacity .9s var(--facil),transform .9s var(--facil)}
-[data-entra="esq"]{transform:translateX(-32px)}
-[data-entra="dir"]{transform:translateX(32px)}
-[data-entra="baixo"]{transform:translateY(28px)}
-[data-entra].visivel{opacity:1;transform:none}
-[data-atraso="1"]{transition-delay:.1s}
-[data-atraso="2"]{transition-delay:.2s}
-[data-atraso="3"]{transition-delay:.32s}
-[data-atraso="4"]{transition-delay:.46s}
+.js [data-entra]{opacity:0;transition:opacity .9s var(--facil),transform .9s var(--facil)}
+.js [data-entra="esq"]{transform:translateX(-32px)}
+.js [data-entra="dir"]{transform:translateX(32px)}
+.js [data-entra="baixo"]{transform:translateY(28px)}
+.js [data-entra].visivel{opacity:1;transform:none}
+.js [data-atraso="1"]{transition-delay:.1s}
+.js [data-atraso="2"]{transition-delay:.2s}
+.js [data-atraso="3"]{transition-delay:.32s}
+.js [data-atraso="4"]{transition-delay:.46s}
+
+/* ---------- sem JavaScript ----------
+   Nada pode depender do script para ser lido: FAQ aberto, barra que rola junto com a pagina
+   (sem o script ela nao ganha fundo) e, no lugar do formulario, o link do <noscript>. */
+html:not(.js) .topo{position:relative}
+html:not(.js) .burger,html:not(.js) .form-orc,html:not(.js) .faq-sinal{display:none}
+html:not(.js) .faq-botao{cursor:auto}
 
 /* ---------- responsivo ---------- */
 @media(max-width:1000px){
@@ -637,8 +648,8 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 @media(max-width:560px){
   :root{--s7:74px}
   /* entrada lateral menor: 32px criava 12px de largura fantasma na tela estreita */
-  [data-entra="esq"]{transform:translateX(-16px)}
-  [data-entra="dir"]{transform:translateX(16px)}
+  .js [data-entra="esq"]{transform:translateX(-16px)}
+  .js [data-entra="dir"]{transform:translateX(16px)}
   /* barra mais baixa: no celular ela fica na tela o tempo todo */
   .topo{padding-top:max(var(--s2),env(safe-area-inset-top));padding-bottom:var(--s2)}
   .hero{padding-top:var(--s3)}
@@ -678,7 +689,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
   </svg>
 </div>
 
-<a class="cta-fixo" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#">Falar no WhatsApp</a>
+<a class="cta-fixo" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="https://wa.me/5581997189420">Falar no WhatsApp</a>
 
 <header class="topo">
   <a class="marca-topo" href="#topo" aria-label="4°4 Group — início">
@@ -740,7 +751,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
       <p class="corpo" data-entra="esq" data-atraso="2">Os convidados chegam, os lugares se enchem, alguém olha para a porta. Antes de qualquer palavra, é a música que diz que vai começar.</p>
       <a class="cta" data-entra="esq" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria falar sobre a música da minha cerimônia."
-         href="#">Quero essa trilha na minha cerimônia <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Quero essa trilha na minha cerimônia <span class="seta">&rarr;</span></a>
     </div>
     <figure class="revelacao" data-revelacao>
       <img class="sil" src="assets/sil-violino.jpg" alt="" aria-hidden="true" width="1024" height="1280">
@@ -766,7 +777,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
         </a>
       </div>
       <a class="cta" id="palco-cta" data-zap="Oi! Vim pelo site da 4°4 Group. Quero a Marcha Nupcial com Escolhi te Esperar na minha entrada."
-         href="#">Quero essa entrada <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Quero essa entrada <span class="seta">&rarr;</span></a>
     </div>
 
     <div class="marcha-lista">
@@ -786,7 +797,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
       </ol>
       <a class="cta" data-entra="baixo" data-atraso="1"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria saber se dá para fazer a minha entrada com outra música: "
-         href="#">Tenho outra música em mente <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Tenho outra música em mente <span class="seta">&rarr;</span></a>
       <p class="citacao" data-entra="baixo" data-atraso="2">Uma combinação que emociona e transforma esse momento em adoração.</p>
     </div>
   </section>
@@ -804,7 +815,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
       <p class="corpo" data-entra="dir" data-atraso="2">A saída dos noivos, o primeiro brinde. São segundos que ninguém ensaia duas vezes, e a música sustenta cada um deles.</p>
       <a class="cta" data-entra="dir" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria montar a trilha dos momentos principais do meu casamento."
-         href="#">Quero esse momento assim <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Quero esse momento assim <span class="seta">&rarr;</span></a>
     </div>
   </section>
 
@@ -817,7 +828,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
       </div>
       <a class="cta" data-entra="baixo" data-atraso="2"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria falar sobre a música da festa/recepção."
-         href="#">Quero isso na minha festa <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Quero isso na minha festa <span class="seta">&rarr;</span></a>
     </div>
     <figure class="revelacao arte-bloco" data-revelacao>
       <img class="sil" src="assets/sil-prato.jpg" alt="" aria-hidden="true" width="1024" height="742">
@@ -839,7 +850,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
       <p class="corpo" data-entra="esq" data-atraso="2">Instrumentos e vozes se combinam do jeito que a sua cerimônia pedir. Se você ainda não sabe quais, a gente sugere.</p>
       <a class="cta" data-entra="esq" data-atraso="3"
          data-zap="Oi! Vim pelo site da 4°4 Group. Queria montar a formação para o meu casamento."
-         href="#">Quero montar a minha formação <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Quero montar a minha formação <span class="seta">&rarr;</span></a>
     </div>
     <ol class="lista-formacao">
       <li data-entra="dir"><span class="num">01</span><span><span class="nome">Violino</span><span class="det">O clássico da entrada. Carrega a cerimônia inteira sozinho quando precisa.</span></span></li>
@@ -883,28 +894,28 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
     </div>
     <div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Dá para pedir uma música que não está no repertório?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <button class="faq-botao" type="button">Dá para pedir uma música que não está no repertório?<span class="faq-sinal" aria-hidden="true"></span></button>
         <div class="faq-corpo"><div><p>Pode pedir. Manda a música pelo WhatsApp e a gente avalia como ela funciona na formação que você escolher.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Como funciona a reserva da data?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <button class="faq-botao" type="button">Como funciona a reserva da data?<span class="faq-sinal" aria-hidden="true"></span></button>
         <div class="faq-corpo"><div><p>Comece mandando a data e a cidade pelo WhatsApp. A gente confere a disponibilidade e explica como fica a reserva.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Vocês tocam na cerimônia e também na festa?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <button class="faq-botao" type="button">Vocês tocam na cerimônia e também na festa?<span class="faq-sinal" aria-hidden="true"></span></button>
         <div class="faq-corpo"><div><p>Sim, tocamos em cerimônias e recepções. Conte o que você imaginou para cada momento e a gente sugere a formação.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Vocês atendem a minha cidade?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <button class="faq-botao" type="button">Vocês atendem a minha cidade?<span class="faq-sinal" aria-hidden="true"></span></button>
         <div class="faq-corpo"><div><p>Mande a cidade e o local da cerimônia, e a gente confirma o atendimento para a sua data.</p></div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-botao" aria-expanded="false">Quanto custa?<span class="faq-sinal" aria-hidden="true"></span></button>
+        <button class="faq-botao" type="button">Quanto custa?<span class="faq-sinal" aria-hidden="true"></span></button>
         <div class="faq-corpo"><div><p>O valor depende da formação, da duração e do local. Diga a data, a cidade e o que você imaginou, e a gente monta um orçamento para o seu casamento.</p></div></div>
       </div>
       <a class="cta faq-outra" data-entra="baixo"
          data-zap="Oi! Vim pelo site da 4°4 Group e fiquei com uma dúvida: "
-         href="#">Minha dúvida é outra <span class="seta">&rarr;</span></a>
+         href="https://wa.me/5581997189420">Minha dúvida é outra <span class="seta">&rarr;</span></a>
     </div>
   </section>
 
@@ -975,10 +986,11 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
           <p class="form-nota">A mensagem abre pronta no WhatsApp. Você confere e envia.</p>
         </div>
       </form>
+      <noscript><a class="cta-solido" href="https://wa.me/5581997189420"><span>Falar no WhatsApp</span></a></noscript>
     </div>
 
     <div class="rodape">
-      <a class="bloco" data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a data do meu casamento." href="#">
+      <a class="bloco" data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a data do meu casamento." href="https://wa.me/5581997189420">
         <span class="chave">WhatsApp</span><span class="valor">Começar a conversa</span>
       </a>
       <a class="bloco" href="https://www.instagram.com/4.4group" target="_blank" rel="noopener">
@@ -995,7 +1007,8 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 <script>
 (function(){
   'use strict';
-  /* ---- contato: trocar aqui muda o site inteiro ---- */
+  /* ---- contato: vale para o site inteiro. Ao trocar, trocar tambem os href="https://wa.me/..."
+     do HTML, que sao a reserva para quem esta sem JavaScript ---- */
   var WHATSAPP = '5581997189420';   /* 55 + 81 + 99718-9420, confirmado pelo cliente em 17/12 */
 
   var reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1154,6 +1167,7 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 
   /* ---- FAQ ---- */
   Array.prototype.forEach.call(document.querySelectorAll('.faq-botao'), function(b){
+    b.setAttribute('aria-expanded', 'false');   /* sem script o FAQ ja nasce aberto: o estado so existe aqui */
     b.addEventListener('click', function(){
       var item = b.closest('.faq-item');
       var aberto = item.hasAttribute('data-aberto');
