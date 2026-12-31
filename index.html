@@ -514,6 +514,50 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
   text-transform:uppercase;color:var(--areia)}
 .rodape .valor{font-family:var(--display);font-size:var(--t-d3)}
 
+/* ---------- orcamento: formulario que monta a mensagem do WhatsApp ----------
+   O casal preenche e o botao abre o WhatsApp com a mensagem pronta. Nada vai para
+   servidor: o site continua estatico. Campos de linha, sem caixa, no escuro do
+   fechamento; momentos e instrumentos sao marcadores de toque. */
+#orcamento{scroll-margin-top:clamp(108px,13vh,146px)}
+.orcamento{display:flex;flex-direction:column;gap:var(--s3);width:min(100%,620px)}
+.orcamento .corpo{text-wrap:pretty}
+@media(min-width:1001px){.orcamento{max-width:48vw}}
+.form-orc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s4) var(--s4);margin-top:var(--s3)}
+.campo{display:flex;flex-direction:column;gap:.4em;min-width:0;margin:0;padding:0;border:0}
+.campo-largo{grid-column:1/-1}
+.campo-rotulo{padding:0;font-size:var(--t-rotulo);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--areia)}
+.campo-rotulo small{font-size:1em;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--offwhite-72)}
+.campo input[type="text"],.campo input[type="date"],.campo textarea{
+  width:100%;min-height:48px;padding:10px 0;margin:0;
+  font:inherit;font-size:max(16px,var(--t-corpo));letter-spacing:.012em;color:var(--offwhite);
+  background:transparent;border:0;border-bottom:1px solid rgba(245,239,228,.34);border-radius:0;
+  color-scheme:dark;transition:border-color .35s var(--facil),box-shadow .35s var(--facil),opacity .35s var(--facil)}
+.campo textarea{min-height:92px;resize:vertical;line-height:1.5}
+.campo input::placeholder,.campo textarea::placeholder{color:rgba(245,239,228,.42)}
+.campo input:focus,.campo textarea:focus{outline:none;border-bottom-color:var(--laranja);box-shadow:0 1px 0 var(--laranja)}
+.campo [aria-invalid="true"]{border-bottom-color:var(--laranja)}
+.campo input:disabled{opacity:.35}
+.campo-erro{font-size:.88em;color:var(--laranja)}
+.sem-data{display:inline-flex;align-items:center;gap:.6em;min-height:44px;cursor:pointer;font-size:.92em;color:var(--offwhite-72)}
+.sem-data input{width:18px;height:18px;margin:0;accent-color:var(--laranja)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:.35em}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;
+  border:1px solid rgba(245,239,228,.34);color:var(--offwhite-72);user-select:none;
+  transition:background-color .35s var(--facil),border-color .35s var(--facil),color .35s var(--facil)}
+.chip:hover span{border-color:var(--offwhite);color:var(--offwhite)}
+.chip input:checked + span{background:var(--laranja);border-color:var(--laranja);color:var(--chumbo)}
+.chip input:focus-visible + span{outline:2px solid var(--laranja);outline-offset:3px}
+.form-envio{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+button.cta-solido{border:0;font-family:inherit;cursor:pointer}
+.form-nota{font-size:.88em;line-height:1.45;color:var(--offwhite-72);max-width:30ch}
+@media(max-width:560px){
+  .form-orc{grid-template-columns:minmax(0,1fr);row-gap:var(--s3)}
+  .form-envio .cta-solido{width:100%;justify-content:center}
+  .form-nota{max-width:none}
+}
+
 /* ---------- ampulheta: progresso da pagina ---------- */
 /* o desenho e a ampulheta exata da marca (contorno medido no marca 2.png,
    viewBox 169x235: o lado direito de cima e curvo, o resto e reto) */
@@ -621,7 +665,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <a class="oculta-mob" href="#entrada">A entrada</a>
     <a class="oculta-mob" href="#formacao">A formação</a>
     <a class="oculta-mob" href="#duvidas">Dúvidas</a>
-    <a class="cta oculta-mob" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#">Orçamento <span class="seta">&rarr;</span></a>
+    <a class="cta oculta-mob" href="#orcamento">Orçamento <span class="seta">&rarr;</span></a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu">
       <span class="burger-ico"><span></span></span>
     </button>
@@ -635,7 +679,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
     <a href="#duvidas"><span class="num">07</span>Dúvidas</a>
   </nav>
   <div class="rodape-menu">
-    <a class="cta-solido" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="#"><span>Falar no WhatsApp</span></a>
+    <a class="cta-solido" href="#orcamento"><span>Pedir orçamento</span></a>
   </div>
   <div class="credito-menu">
     <a href="https://www.instagram.com/4.4group" target="_blank" rel="noopener">@4.4group</a>
@@ -658,10 +702,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       </div>
       <p class="hero-citacao" data-entra="esq" data-atraso="3"><span>Você imagina a música.</span> <span>A gente monta a formação.</span></p>
       <div class="hero-acao" data-entra="baixo" data-atraso="3">
-        <a class="cta-solido"
-           data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento para o meu casamento.&#10;Data: &#10;Cidade e local: "
-           href="#"><span>Ver disponibilidade e orçamento</span></a>
-        <p class="hero-nota">Mande a data e a cidade. A conversa começa no WhatsApp.</p>
+        <a class="cta-solido" href="#orcamento"><span>Ver disponibilidade e orçamento</span></a>
+        <p class="hero-nota">Conte a data e a cidade. A conversa segue no WhatsApp.</p>
       </div>
     </div>
   </section>
@@ -802,9 +844,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
         <h3 class="passo-nome">Vocês combinam</h3>
         <p>Com tudo acertado, a data fica reservada.</p></li>
     </ol>
-    <a class="cta" data-entra="baixo" data-atraso="2"
-       data-zap="Oi! Vim pelo site da 4°4 Group e queria saber se a minha data está livre.&#10;Data: &#10;Cidade e local: "
-       href="#">Começar pela minha data <span class="seta">&rarr;</span></a>
+    <a class="cta" data-entra="baixo" data-atraso="2" href="#orcamento">Começar pela minha data <span class="seta">&rarr;</span></a>
   </section>
 
   <!-- ============ CENA 8 — DÚVIDAS ============ -->
@@ -857,11 +897,61 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       <img src="assets/marca-1.png" alt="4°4 Group" width="1018" height="548">
       <p class="tagline"><span>Música</span><i></i><span>Eventos</span><i></i><span>Experiências</span></p>
     </div>
-    <h2 class="display d1" data-entra="baixo" data-atraso="1">Conte como você imaginou o seu dia.</h2>
-    <p class="corpo" data-entra="baixo" data-atraso="2">Comece pela data e pelo lugar. O resto a gente vê junto.</p>
-    <a class="cta-solido" data-entra="baixo" data-atraso="3"
-       data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a música do meu casamento.&#10;Data: &#10;Cidade e local: "
-       href="#"><span>Falar com a 4°4 no WhatsApp</span></a>
+    <div class="orcamento" id="orcamento">
+      <p class="rotulo" data-entra="baixo"><b>08</b> Orçamento</p>
+      <h2 class="display d1" data-entra="baixo" data-atraso="1">Conte como você imaginou o seu dia.</h2>
+      <p class="corpo" data-entra="baixo" data-atraso="2">Comece pela data e pelo lugar. O resto a gente vê junto.</p>
+
+      <!-- o formulario so monta a mensagem: o envio e o proprio WhatsApp (ver script, "orcamento") -->
+      <form class="form-orc" id="form-orcamento" novalidate data-entra="baixo" data-atraso="3">
+        <div class="campo">
+          <label class="campo-rotulo" for="orc-data">Data do casamento</label>
+          <input type="date" id="orc-data" name="data" required aria-describedby="erro-data">
+          <p class="campo-erro" id="erro-data" hidden></p>
+          <label class="sem-data"><input type="checkbox" name="sem-data"> Ainda não temos a data</label>
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="orc-cidade">Cidade</label>
+          <input type="text" id="orc-cidade" name="cidade" required autocomplete="address-level2" aria-describedby="erro-cidade">
+          <p class="campo-erro" id="erro-cidade" hidden></p>
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="orc-local">Local da cerimônia <small>(opcional)</small></label>
+          <input type="text" id="orc-local" name="local" placeholder="Igreja, espaço, sítio…">
+        </div>
+        <div class="campo">
+          <label class="campo-rotulo" for="orc-nome">Seu nome <small>(opcional)</small></label>
+          <input type="text" id="orc-nome" name="nome" autocomplete="given-name">
+        </div>
+        <fieldset class="campo campo-largo">
+          <legend class="campo-rotulo">Música para <small>(opcional)</small></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="momento" value="cerimônia"><span>Cerimônia</span></label>
+            <label class="chip"><input type="checkbox" name="momento" value="recepção"><span>Recepção</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="campo campo-largo">
+          <legend class="campo-rotulo">Instrumentos que você imaginou <small>(opcional)</small></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="instrumento" value="violino"><span>Violino</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="cello"><span>Cello</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="harpa"><span>Harpa</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="piano"><span>Piano</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="sax"><span>Sax</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="vozes"><span>Vozes</span></label>
+            <label class="chip"><input type="checkbox" name="instrumento" value="sugestao"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+        <div class="campo campo-largo">
+          <label class="campo-rotulo" for="orc-ideia">Alguma música ou ideia? <small>(opcional)</small></label>
+          <textarea id="orc-ideia" name="ideia" rows="3" placeholder="A música da entrada, um estilo, o horário…"></textarea>
+        </div>
+        <div class="form-envio">
+          <button class="cta-solido" type="submit"><span>Enviar pelo WhatsApp</span></button>
+          <p class="form-nota">A mensagem abre pronta no WhatsApp. Você confere e envia.</p>
+        </div>
+      </form>
+    </div>
 
     <div class="rodape">
       <a class="bloco" data-zap="Oi! Vim pelo site da 4°4 Group e queria falar sobre a data do meu casamento." href="#">
@@ -937,6 +1027,93 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
         ctaP.href = linkZap(f.getAttribute('data-zap'));
         if(palcoQuadro.querySelector('iframe')) abrirPlayer(f);
       });
+    });
+  }
+
+  /* ---- orcamento: o formulario monta a mensagem e abre o WhatsApp ----
+     Obrigatorios: data (ou "ainda nao temos") e cidade. O resto entra na mensagem so se
+     foi preenchido. Datas em ISO (aaaa-mm-dd) viram dd/mm/aaaa com o dia da semana; se o
+     navegador nao tiver o seletor de data, vai o texto como a pessoa digitou. ---- */
+  var form = document.getElementById('form-orcamento');
+  if(form){
+    var campoData = form.elements['data'];
+    var semData   = form.elements['sem-data'];
+    var campoCid  = form.elements['cidade'];
+    var semana = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+    var agora = new Date();
+    function dois(n){ return (n < 10 ? '0' : '') + n; }
+    var hojeIso = agora.getFullYear() + '-' + dois(agora.getMonth() + 1) + '-' + dois(agora.getDate());
+    campoData.min = hojeIso;
+
+    function marcarErro(campo, msg){
+      var p = document.getElementById(campo.getAttribute('aria-describedby'));
+      campo.setAttribute('aria-invalid', 'true');
+      p.textContent = msg; p.hidden = false;
+    }
+    function limparErro(campo){
+      var p = document.getElementById(campo.getAttribute('aria-describedby'));
+      campo.removeAttribute('aria-invalid');
+      p.textContent = ''; p.hidden = true;
+    }
+    campoData.addEventListener('input', function(){ limparErro(campoData); });
+    campoCid.addEventListener('input', function(){ limparErro(campoCid); });
+    semData.addEventListener('change', function(){
+      campoData.disabled = semData.checked;
+      if(semData.checked) limparErro(campoData);
+    });
+
+    /* "Ainda nao sei" e os instrumentos se excluem */
+    form.addEventListener('change', function(e){
+      var t = e.target;
+      if(t.name !== 'instrumento' || !t.checked) return;
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="instrumento"]'), function(c){
+        if(c !== t && ((t.value === 'sugestao') !== (c.value === 'sugestao'))) c.checked = false;
+      });
+    });
+
+    function marcados(nome){
+      return Array.prototype.map.call(form.querySelectorAll('input[name="' + nome + '"]:checked'), function(c){ return c.value; });
+    }
+    function juntar(lista){
+      return lista.length < 2 ? lista.join('') : lista.slice(0, -1).join(', ') + ' e ' + lista[lista.length - 1];
+    }
+    function dataLegivel(v){
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+      if(!m) return v;
+      var d = new Date(+m[1], +m[2] - 1, +m[3]);
+      return m[3] + '/' + m[2] + '/' + m[1] + ', ' + semana[d.getDay()];
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var invalidos = [];
+      var data = campoData.value.trim();
+      if(!semData.checked){
+        if(!data){ marcarErro(campoData, 'Escolha a data, ou marque que ainda não tem.'); invalidos.push(campoData); }
+        else if(/^\d{4}-\d{2}-\d{2}$/.test(data) && data < hojeIso){ marcarErro(campoData, 'Essa data já passou.'); invalidos.push(campoData); }
+      }
+      var cidade = campoCid.value.trim();
+      if(!cidade){ marcarErro(campoCid, 'Diga a cidade do casamento.'); invalidos.push(campoCid); }
+      if(invalidos.length){ invalidos[0].focus(); return; }
+
+      var nome  = form.elements['nome'].value.trim();
+      var local = form.elements['local'].value.trim();
+      var ideia = form.elements['ideia'].value.trim();
+      var momentos = marcados('momento');
+      var instr = marcados('instrumento');
+
+      var linhas = ['Oi! Vim pelo site da 4°4 Group e queria um orçamento para o meu casamento.', ''];
+      if(nome) linhas.push('*Nome:* ' + nome);
+      linhas.push('*Data:* ' + (semData.checked ? 'ainda não definida' : dataLegivel(data)));
+      linhas.push('*Cidade:* ' + cidade);
+      if(local) linhas.push('*Local:* ' + local);
+      if(momentos.length) linhas.push('*Música para:* ' + juntar(momentos));
+      if(instr.length) linhas.push('*Instrumentos:* ' + (instr[0] === 'sugestao' ? 'quero uma sugestão' : juntar(instr)));
+      if(ideia) linhas.push('*O que imaginei:* ' + ideia);
+
+      var url = linkZap(linhas.join('\n'));
+      var janela = window.open(url, '_blank');
+      if(janela) janela.opener = null; else window.location.href = url;
     });
   }
 
@@ -1049,7 +1226,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       if(burger.getAttribute('aria-expanded') === 'true') fecharMenu(false);
       else abrirMenu();
     });
-    Array.prototype.forEach.call(menu.querySelectorAll('nav a'), function(a){
+    /* links internos do menu (secoes e o "Pedir orcamento"): fecha o painel e rola ate o alvo */
+    Array.prototype.forEach.call(menu.querySelectorAll('a[href^="#"]'), function(a){
       a.addEventListener('click', function(e){
         e.preventDefault();
         document.body.removeAttribute('data-menu-aberto');
@@ -1107,6 +1285,7 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
 
   var ampulheta = document.querySelector('.ampulheta');
   var ctaFixo   = document.querySelector('.cta-fixo');
+  var fechamento = document.querySelector('.fechamento');
   var agendado  = false;
 
   function pedir(){ if(!agendado){ agendado = true; requestAnimationFrame(quadro); } }
@@ -1130,8 +1309,11 @@ body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
       ampulheta.style.setProperty('--pg', pg.toFixed(4));
       if(window.pageYOffset > vh*0.6) ampulheta.setAttribute('data-visivel',''); else ampulheta.removeAttribute('data-visivel');
     }
+    /* o CTA fixo sai de cena no fechamento: ali ja estao o formulario e o WhatsApp do rodape,
+       e no celular ele cobriria os campos enquanto a pessoa preenche */
     if(ctaFixo){
-      if(window.pageYOffset > vh*0.9) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
+      var noFim = fechamento ? fechamento.getBoundingClientRect().top < vh : false;
+      if(window.pageYOffset > vh*0.9 && !noFim) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
     }
     if(ativos.length) pedir();
   }
