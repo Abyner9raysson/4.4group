@@ -259,7 +259,7 @@ main[id],section[id]{scroll-margin-top:clamp(82px,10vh,116px)}
   font-size:var(--t-rotulo);letter-spacing:.14em;text-transform:uppercase;color:var(--areia);
 }
 @media(max-width:380px){.menu-movel nav a{font-size:var(--t-d3)}}
-body[data-menu-aberto] .cta-fixo{opacity:0;visibility:hidden;pointer-events:none}
+body[data-menu-aberto] .cta-fixo,body[data-menu-aberto] .ao-topo{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---------- hero: painel escuro com o piano rompendo a moldura ----------
    O titulo e dividido pelo instrumento: a primeira metade acima, a segunda NA FRENTE dele.
@@ -497,7 +497,8 @@ body[data-menu-aberto] .cta-fixo{opacity:0;visibility:hidden;pointer-events:none
 /* ---------- fechamento: foto quente e escura, marca creme ---------- */
 .fechamento{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);
   overflow:hidden;isolation:isolate;
-  padding-bottom:max(var(--s6),calc(var(--s5) + env(safe-area-inset-bottom)))}
+  /* os 84px deixam a seta de voltar ao topo parar abaixo do rodape, sem cobrir nada */
+  padding-bottom:max(var(--s6),calc(84px + env(safe-area-inset-bottom)))}
 .fechamento-foto{position:absolute;z-index:-2;top:0;right:0;bottom:0;width:min(54%,820px);margin:0}
 .fechamento-foto img{width:100%;height:100%;object-fit:cover;object-position:62% 42%}
 .fechamento-foto::after{content:"";position:absolute;inset:0;
@@ -597,9 +598,9 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 .ampulheta .areia{fill:var(--laranja);transform:translateY(calc(235px - 235px * var(--pg,0)))}
 @media(max-width:820px){.ampulheta{display:none}}
 
-/* ---------- CTA fixo ---------- */
+/* ---------- CTA fixo e seta de voltar ao topo: uma linha so, a seta no canto ---------- */
 .cta-fixo{
-  position:fixed;z-index:50;right:max(clamp(14px,2vw,28px),env(safe-area-inset-right,0px));
+  position:fixed;z-index:50;right:calc(max(clamp(14px,2vw,28px),env(safe-area-inset-right,0px)) + 60px);
   bottom:max(clamp(14px,2vw,28px),env(safe-area-inset-bottom));
   display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:14px 24px;
   background:var(--chumbo);color:var(--offwhite);text-decoration:none;
@@ -611,7 +612,19 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
 }
 .cta-fixo[data-visivel]{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
   transition:opacity .5s var(--facil),transform .5s var(--facil),visibility 0s}
-@media(max-width:560px){.cta-fixo{left:clamp(14px,2vw,28px);justify-content:center}}
+@media(max-width:560px){.cta-fixo{left:clamp(14px,2vw,28px);justify-content:center;text-align:center;padding-inline:12px}}
+.ao-topo{
+  position:fixed;z-index:50;right:max(clamp(14px,2vw,28px),env(safe-area-inset-right,0px));
+  bottom:max(clamp(14px,2vw,28px),env(safe-area-inset-bottom));
+  display:grid;place-items:center;width:52px;height:52px;
+  background:var(--chumbo);border-bottom:2px solid var(--laranja);
+  opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
+  transition:opacity .5s var(--facil),transform .5s var(--facil),visibility 0s linear .5s;
+}
+.ao-topo[data-visivel]{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+  transition:opacity .5s var(--facil),transform .5s var(--facil),visibility 0s}
+.ao-topo svg{width:16px;height:20px;fill:none;stroke:var(--laranja);stroke-width:2;transition:transform .55s var(--facil)}
+.ao-topo:hover svg,.ao-topo:focus-visible svg{transform:translateY(-4px)}
 
 /* ---------- entrada direcional ---------- */
 .js [data-entra]{opacity:0;transition:opacity .9s var(--facil),transform .9s var(--facil)}
@@ -704,6 +717,7 @@ html:not(.js) .faq-botao{cursor:auto}
 </div>
 
 <a class="cta-fixo" data-zap="Oi! Vim pelo site da 4°4 Group e queria ver disponibilidade e orçamento.&#10;Data: &#10;Cidade e local: " href="https://wa.me/5581997189420">Falar no WhatsApp</a>
+<a class="ao-topo" href="#topo" aria-label="Voltar ao topo"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 19V2M1 9L8 2L15 9"/></svg></a>
 
 <header class="topo">
   <a class="marca-topo" href="#topo" aria-label="4°4 Group — início">
@@ -1201,6 +1215,8 @@ html:not(.js) .faq-botao{cursor:auto}
   var topoAgendado = false;
   var ctaFixo    = document.querySelector('.cta-fixo');
   var fechamento = document.querySelector('.fechamento');
+  var aoTopo     = document.querySelector('.ao-topo');
+  var rodape     = document.querySelector('.rodape');
 
   function pedirTopo(){ if(!topoAgendado){ topoAgendado = true; requestAnimationFrame(quadroTopo); } }
 
@@ -1227,16 +1243,29 @@ html:not(.js) .faq-botao{cursor:auto}
 
     /* o CTA fixo sai de cena no fechamento: ali ja estao o formulario e o WhatsApp do rodape,
        e no celular ele cobriria os campos enquanto a pessoa preenche */
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var rolou = window.pageYOffset > vh*0.9;
+    var noFim = fechamento ? fechamento.getBoundingClientRect().top < vh : false;
     if(ctaFixo){
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var noFim = fechamento ? fechamento.getBoundingClientRect().top < vh : false;
-      if(window.pageYOffset > vh*0.9 && !noFim) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
+      if(rolou && !noFim) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
+    }
+    /* a seta segue ate o fim. Ate 1000px o formulario ocupa a largura toda: ali ela sai e so volta
+       depois do rodape, quando ja nao cobre campo nenhum */
+    if(aoTopo){
+      var livre = !noFim || window.innerWidth > 1000 || rodape.getBoundingClientRect().bottom <= aoTopo.offsetTop;
+      if(rolou && livre) aoTopo.setAttribute('data-visivel',''); else aoTopo.removeAttribute('data-visivel');
     }
   }
 
   window.addEventListener('scroll', pedirTopo, {passive:true});
   window.addEventListener('resize', pedirTopo);
   pedirTopo();
+
+  if(aoTopo) aoTopo.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({top:0, behavior: reduzido ? 'auto' : 'smooth'});
+    document.querySelector('.marca-topo').focus({preventScroll:true});   /* o teclado sobe junto */
+  });
 
   /* ---- menu movel: hamburguer ----
      roda tambem com prefers-reduced-motion: abrir/fechar e estado, a transicao
