@@ -248,7 +248,7 @@ main[id],section[id]{scroll-margin-top:clamp(82px,10vh,116px)}
   font-size:var(--t-rotulo);letter-spacing:.14em;text-transform:uppercase;color:var(--areia);
 }
 @media(max-width:380px){.menu-movel nav a{font-size:var(--t-d3)}}
-body[data-menu-aberto] .cta-fixo{opacity:0;pointer-events:none}
+body[data-menu-aberto] .cta-fixo{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ---------- hero: painel escuro com o piano rompendo a moldura ----------
    O titulo e dividido pelo instrumento: a primeira metade acima, a segunda NA FRENTE dele.
@@ -593,11 +593,13 @@ button.cta-solido{border:0;font-family:inherit;cursor:pointer}
   display:inline-flex;align-items:center;gap:.7em;min-height:52px;padding:14px 24px;
   background:var(--chumbo);color:var(--offwhite);text-decoration:none;
   font-size:var(--t-rotulo);font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  opacity:0;transform:translateY(14px);pointer-events:none;
-  transition:opacity .5s var(--facil),transform .5s var(--facil);
+  /* visibility: escondido, ele tambem sai da ordem do teclado */
+  opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;
+  transition:opacity .5s var(--facil),transform .5s var(--facil),visibility 0s linear .5s;
   border-bottom:2px solid var(--laranja);
 }
-.cta-fixo[data-visivel]{opacity:1;transform:translateY(0);pointer-events:auto}
+.cta-fixo[data-visivel]{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;
+  transition:opacity .5s var(--facil),transform .5s var(--facil),visibility 0s}
 @media(max-width:560px){.cta-fixo{left:clamp(14px,2vw,28px);justify-content:center}}
 
 /* ---------- entrada direcional ---------- */
@@ -1177,7 +1179,7 @@ html:not(.js) .faq-botao{cursor:auto}
     });
   });
 
-  /* ---- cabecalho fixo: vidro ao rolar, inverte sobre secao escura ----
+  /* ---- cabecalho fixo e CTA flutuante: vidro ao rolar, inverte sobre secao escura ----
      roda tambem com prefers-reduced-motion: e mudanca de estado, nao animacao ---- */
   var topo = document.querySelector('.topo');
   /* so SECOES escuras entram na conta. O painel do menu tambem usa .escuro para
@@ -1186,6 +1188,8 @@ html:not(.js) .faq-botao{cursor:auto}
      fundo creme = cabecalho invisivel). */
   var escuras = Array.prototype.slice.call(document.querySelectorAll('.secao.escuro, .hero-painel'));
   var topoAgendado = false;
+  var ctaFixo    = document.querySelector('.cta-fixo');
+  var fechamento = document.querySelector('.fechamento');
 
   function pedirTopo(){ if(!topoAgendado){ topoAgendado = true; requestAnimationFrame(quadroTopo); } }
 
@@ -1209,6 +1213,14 @@ html:not(.js) .faq-botao{cursor:auto}
       if(r.top <= linha && r.bottom >= linha){ sobreEscuro = true; break; }
     }
     if(sobreEscuro) topo.setAttribute('data-escuro',''); else topo.removeAttribute('data-escuro');
+
+    /* o CTA fixo sai de cena no fechamento: ali ja estao o formulario e o WhatsApp do rodape,
+       e no celular ele cobriria os campos enquanto a pessoa preenche */
+    if(ctaFixo){
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var noFim = fechamento ? fechamento.getBoundingClientRect().top < vh : false;
+      if(window.pageYOffset > vh*0.9 && !noFim) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
+    }
   }
 
   window.addEventListener('scroll', pedirTopo, {passive:true});
@@ -1334,8 +1346,6 @@ html:not(.js) .faq-botao{cursor:auto}
   reveladores.forEach(function(el){ obsRev.observe(el); });
 
   var ampulheta = document.querySelector('.ampulheta');
-  var ctaFixo   = document.querySelector('.cta-fixo');
-  var fechamento = document.querySelector('.fechamento');
   var agendado  = false;
 
   function pedir(){ if(!agendado){ agendado = true; requestAnimationFrame(quadro); } }
@@ -1358,12 +1368,6 @@ html:not(.js) .faq-botao{cursor:auto}
     if(ampulheta){
       ampulheta.style.setProperty('--pg', pg.toFixed(4));
       if(window.pageYOffset > vh*0.6) ampulheta.setAttribute('data-visivel',''); else ampulheta.removeAttribute('data-visivel');
-    }
-    /* o CTA fixo sai de cena no fechamento: ali ja estao o formulario e o WhatsApp do rodape,
-       e no celular ele cobriria os campos enquanto a pessoa preenche */
-    if(ctaFixo){
-      var noFim = fechamento ? fechamento.getBoundingClientRect().top < vh : false;
-      if(window.pageYOffset > vh*0.9 && !noFim) ctaFixo.setAttribute('data-visivel',''); else ctaFixo.removeAttribute('data-visivel');
     }
     if(ativos.length) pedir();
   }
